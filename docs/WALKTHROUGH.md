@@ -10,7 +10,7 @@ What it is not: a playing engine. It does not claim strength, mate proofs, or th
 ## Before the demo (once, about 5 minutes of compile time)
 
 ```bash
-cargo test --workspace            # expect: 259 core, 26 + 4 CLI, 6 manifest tests, all passing
+cargo test --workspace            # expect: 259 core, 26 + 4 CLI, 5 manifest tests, all passing
 ```
 
 ## The script
