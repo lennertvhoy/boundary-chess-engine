@@ -1,0 +1,35 @@
+{
+  "name": "Castling focus perft",
+  "category": "perft-castling",
+  "sideToAnalyze": "white",
+  "compatMode": "finiteStandard",
+  "castlingRights": {
+    "whiteKingside": true,
+    "whiteQueenside": true,
+    "blackKingside": false,
+    "blackQueenside": false
+  },
+  "analysisWindow": { "center": [5, 5], "radius": 4 },
+  "position": {
+    "pieces": [
+      { "piece": "K", "at": [5, 1] },
+      { "piece": "R", "at": [1, 1] },
+      { "piece": "R", "at": [8, 1] },
+      { "piece": "k", "at": [5, 8] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "castle-kingside",
+      "from": [5, 1],
+      "to": [7, 1],
+      "note": "Kingside castling should be legal and counted."
+    }
+  ],
+  "expected": {
+    "qualitative": "Depth 1 verified count = 26 (5 king steps + 2 castlings + 10 a1-rook moves + 9 h1-rook moves). Deeper counts are smoke-test only.",
+    "perftDepth": 1,
+    "perftNodes": 26
+  },
+  "notes": "Finite-standard-board fixture focused on castling legality."
+}

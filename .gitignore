@@ -1,0 +1,43 @@
+# Build and dependency outputs
+node_modules/
+dist/
+coverage/
+target/
+runs/
+external/
+__pycache__/
+*.pyc
+research-import/
+
+# Secrets, credentials, and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+*.zip
+
+# Terraform local state and variables
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+*.tfplan
+
+# Local editor and agent directories
+.opencode/
+.claude/
+.gemini/
+.codex/
+.worktrees/
+*.swp
+*.bak
+*~
+
+# Generated trace artifacts (keep tracked examples)
+artifacts/traces/*
+!artifacts/traces/.gitkeep
+!artifacts/traces/example-containment.json
+!artifacts/traces/benchmark.jsonl

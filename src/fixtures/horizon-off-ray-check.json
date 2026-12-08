@@ -1,0 +1,46 @@
+{
+  "name": "Horizon off-ray check alignment",
+  "category": "horizon-stress",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [0, 0], "radius": 8 },
+  "position": {
+    "pieces": [
+      { "piece": "k", "at": [0, 0] },
+      { "piece": "K", "at": [7, 4] },
+      { "piece": "B", "at": [36, 12] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "sw-diagonal-check",
+      "from": [36, 12],
+      "to": [12, -12],
+      "note": "Lands on the defender's long anti-diagonal at (12,-12), outside the window, with a clear path to the king."
+    },
+    {
+      "id": "nw-diagonal-check",
+      "from": [36, 12],
+      "to": [24, 24],
+      "note": "Lands on the defender's long diagonal at (24,24), outside the window, with a clear path to the king."
+    },
+    {
+      "id": "king-step",
+      "from": [7, 4],
+      "to": [7, 3],
+      "note": "In-window alternative for contrast."
+    }
+  ],
+  "expected": {
+    "qualitative": "The bishop is not aligned with the king at rest and has no captures available, yet two of its ray destinations deliver long-range checks from beyond the horizon via off-ray alignment. All four bishop rays are unbounded. The white king is kept off both checking diagonals so it cannot block them.",
+    "symbolicEvents": {
+      "windowRadius": 8,
+      "beyondWindowEventMoves": [
+        { "from": [36, 12], "to": [12, -12], "kind": "Check" },
+        { "from": [36, 12], "to": [24, 24], "kind": "Check" }
+      ],
+      "minBeyondWindowEventMoves": 2,
+      "minUnresolvedUnboundedFamilies": 4
+    }
+  },
+  "notes": "ICE-031A horizon-stressing fixture: pure off-ray check alignments with no capture involved; exercises the lifted-origin check verification far from the window."
+}

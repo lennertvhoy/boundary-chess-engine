@@ -1,0 +1,47 @@
+{
+  "name": "Horizon bounded tail capture",
+  "category": "horizon-stress",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [3, 0], "radius": 8 },
+  "position": {
+    "pieces": [
+      { "piece": "k", "at": [3, 0] },
+      { "piece": "K", "at": [-6, 6] },
+      { "piece": "R", "at": [0, -5] },
+      { "piece": "p", "at": [0, 20] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "bounded-tail-capture",
+      "from": [0, -5],
+      "to": [0, 20],
+      "note": "Capture the pawn that bounds the rook's file at t=25; the window only reaches t=13, so the capture sits in the reported tail."
+    },
+    {
+      "id": "local-file-check",
+      "from": [0, -5],
+      "to": [3, -5],
+      "note": "In-window check along the defender's file."
+    },
+    {
+      "id": "quiet-rook-step",
+      "from": [0, -5],
+      "to": [0, -4],
+      "note": "Quiet in-window step for contrast."
+    }
+  ],
+  "expected": {
+    "qualitative": "The north family is positionally bounded by a capturable pawn but its tail beyond window parameter t=13 is omitted by the plain generator; the symbolic layer must report the bounded-with-tail tier and search the deep capture. The other three rook rays are unbounded.",
+    "symbolicEvents": {
+      "windowRadius": 8,
+      "beyondWindowEventMoves": [
+        { "from": [0, -5], "to": [0, 20], "kind": "Capture" }
+      ],
+      "minBeyondWindowEventMoves": 1,
+      "minBoundedWithReportedTailFamilies": 1,
+      "minUnresolvedUnboundedFamilies": 3
+    }
+  },
+  "notes": "ICE-031A horizon-stressing fixture: attacker inside the window with an exact positional bound whose capture lies in the omitted tail (bounded_with_reported_tail tier)."
+}

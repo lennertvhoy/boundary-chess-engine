@@ -1,0 +1,40 @@
+{
+  "name": "Knight local cage contribution",
+  "category": "king-containment",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [0, 0], "radius": 4 },
+  "position": {
+    "pieces": [
+      { "piece": "k", "at": [0, 0] },
+      { "piece": "K", "at": [6, -6] },
+      { "piece": "N", "at": [-3, -2] },
+      { "piece": "R", "at": [0, 4] },
+      { "piece": "B", "at": [4, -4] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "knight-hop-cage",
+      "from": [-3, -2],
+      "to": [-1, -1],
+      "note": "Knight hop covers escape squares that ray pieces do not cover."
+    },
+    {
+      "id": "rook-top-wall",
+      "from": [0, 4],
+      "to": [2, 4],
+      "note": "Rook preserves a far wall."
+    },
+    {
+      "id": "bishop-away",
+      "from": [4, -4],
+      "to": [5, -5],
+      "note": "Bishop moves away from the local net."
+    }
+  ],
+  "expected": {
+    "qualitative": "Prototype should include leaper attacks, not only long rays."
+  },
+  "notes": "Tests knight attack contribution to safe-square topology."
+}
+

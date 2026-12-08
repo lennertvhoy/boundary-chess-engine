@@ -1,0 +1,24 @@
+{
+  "name": "Compat: kings only sparse",
+  "category": "hydrochess-compat",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [0, 0], "radius": 4 },
+  "position": {
+    "pieces": [
+      { "piece": "K", "at": [3, 3] },
+      { "piece": "k", "at": [0, 0] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "king-step",
+      "from": [3, 3],
+      "to": [4, 4],
+      "note": "A legal king step in an otherwise empty position."
+    }
+  ],
+  "expected": {
+    "qualitative": "No objective best move; engines may disagree legitimately."
+  },
+  "notes": "Minimal HydroChess-compatible position with no checks or captures."
+}

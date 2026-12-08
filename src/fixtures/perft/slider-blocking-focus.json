@@ -1,0 +1,35 @@
+{
+  "name": "Check: bishop blocks diagonal check and must stay on the diagonal",
+  "category": "perft-slider-blocking",
+  "sideToAnalyze": "white",
+  "compatMode": "finiteStandard",
+  "castlingRights": {
+    "whiteKingside": false,
+    "whiteQueenside": false,
+    "blackKingside": false,
+    "blackQueenside": false
+  },
+  "analysisWindow": { "center": [5, 5], "radius": 4 },
+  "position": {
+    "pieces": [
+      { "piece": "K", "at": [5, 1] },
+      { "piece": "B", "at": [3, 3] },
+      { "piece": "b", "at": [1, 5] },
+      { "piece": "k", "at": [8, 8] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "bishop-captures-checker",
+      "from": [3, 3],
+      "to": [1, 5],
+      "note": "Bishop captures the checking bishop along the pin diagonal."
+    }
+  ],
+  "expected": {
+    "qualitative": "Depth 1 verified count = 8 (5 king escapes + 2 bishop blocks on the diagonal + 1 bishop capture on a5). The blocking bishop may not leave the diagonal.",
+    "perftDepth": 1,
+    "perftNodes": 8
+  },
+  "notes": "Finite-standard-board smoke fixture: a blocking slider must stay on the checking diagonal or capture the checker."
+}

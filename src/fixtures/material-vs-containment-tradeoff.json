@@ -1,0 +1,41 @@
+{
+  "name": "Material versus containment tradeoff",
+  "category": "material-vs-containment",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [0, 0], "radius": 5 },
+  "position": {
+    "pieces": [
+      { "piece": "k", "at": [0, 0] },
+      { "piece": "K", "at": [7, 7] },
+      { "piece": "Q", "at": [-5, 1] },
+      { "piece": "R", "at": [3, 5] },
+      { "piece": "B", "at": [-2, -3] },
+      { "piece": "p", "at": [1, 1] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "sacrifice-cage",
+      "from": [-5, 1],
+      "to": [1, 1],
+      "note": "Queen captures a pawn on a square adjacent to the king; topology may like it, material logic may not."
+    },
+    {
+      "id": "rook-wall",
+      "from": [3, 5],
+      "to": [0, 5],
+      "note": "Rook wall keeps material safer but may reduce less immediate space."
+    },
+    {
+      "id": "bishop-net",
+      "from": [-2, -3],
+      "to": [1, 0],
+      "note": "Bishop moves adjacent and should be penalized if tactically loose."
+    }
+  ],
+  "expected": {
+    "qualitative": "Fixture documents that topology is only one layer and must later be blended with real material/search."
+  },
+  "notes": "This is a deliberate tradeoff case, not a proof of correct chess play."
+}
+

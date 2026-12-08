@@ -1,0 +1,39 @@
+{
+  "name": "Deep open-boundary illusion",
+  "category": "infinite-escape",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [0, 0], "radius": 7 },
+  "position": {
+    "pieces": [
+      { "piece": "k", "at": [0, 0] },
+      { "piece": "K", "at": [10, 10] },
+      { "piece": "Q", "at": [-7, 0] },
+      { "piece": "R", "at": [0, -7] },
+      { "piece": "B", "at": [5, 5] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "local-compression",
+      "from": [-7, 0],
+      "to": [-1, 0],
+      "note": "A visually tempting local squeeze that still leaves broad boundary exits."
+    },
+    {
+      "id": "far-rank-fence",
+      "from": [0, -7],
+      "to": [0, 4],
+      "note": "A long rook fence with no claim of closing the infinite board."
+    },
+    {
+      "id": "bishop-corner-glare",
+      "from": [5, 5],
+      "to": [6, 6],
+      "note": "Keeps a diagonal but should not erase the open-boundary warning."
+    }
+  ],
+  "expected": {
+    "qualitative": "Even a high topology score should retain boundary-leak warnings."
+  },
+  "notes": "Required new fixture type: open-boundary illusion."
+}

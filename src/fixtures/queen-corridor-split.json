@@ -1,0 +1,41 @@
+{
+  "name": "Queen corridor split",
+  "category": "king-containment",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [1, 0], "radius": 5 },
+  "position": {
+    "pieces": [
+      { "piece": "k", "at": [1, 0] },
+      { "piece": "K", "at": [8, 8] },
+      { "piece": "Q", "at": [-4, 2] },
+      { "piece": "R", "at": [1, -5] },
+      { "piece": "B", "at": [4, 4] },
+      { "piece": "N", "at": [-1, -2] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "split-corridor",
+      "from": [-4, 2],
+      "to": [1, 2],
+      "note": "Queen joins the rook file to split the safe region into smaller corridors."
+    },
+    {
+      "id": "capture-pawn-placeholder",
+      "from": [-1, -2],
+      "to": [0, 0],
+      "note": "Knight hop near the king tests whether local jumps beat ray containment."
+    },
+    {
+      "id": "bishop-wide",
+      "from": [4, 4],
+      "to": [6, 2],
+      "note": "Bishop stays active but does not form the corridor wall."
+    }
+  ],
+  "expected": {
+    "qualitative": "Best moves should have positive component or boundary-leak deltas."
+  },
+  "notes": "Tests the split bonus and reachable component accounting."
+}
+

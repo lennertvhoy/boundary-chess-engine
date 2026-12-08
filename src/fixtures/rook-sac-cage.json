@@ -1,0 +1,38 @@
+{
+  "name": "Rook sacrifice cage: topology wants a hanging rook",
+  "category": "false-positive-trap",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [0, 0], "radius": 4 },
+  "position": {
+    "pieces": [
+      { "piece": "k", "at": [0, 0] },
+      { "piece": "K", "at": [6, 6] },
+      { "piece": "R", "at": [3, 0] },
+      { "piece": "B", "at": [-3, -3] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "rook-sac-adjacent",
+      "from": [3, 0],
+      "to": [1, 0],
+      "note": "Rook steps adjacent to the king and checks, creating a big local cage, but the rook is immediately lost."
+    },
+    {
+      "id": "safe-file-clamp",
+      "from": [3, 0],
+      "to": [3, 3],
+      "note": "Rook clamps the file from a safe distance; smaller topology delta but no tactical risk."
+    },
+    {
+      "id": "bishop-support",
+      "from": [-3, -3],
+      "to": [-2, -2],
+      "note": "Minor support move that stays outside king contact."
+    }
+  ],
+  "expected": {
+    "qualitative": "The rook sacrifice must score lower than the safe clamp once tactical risk flags are applied."
+  },
+  "notes": "Falsifier fixture: raw topology rewards the rook sac, but the tactical penalty should demote it."
+}

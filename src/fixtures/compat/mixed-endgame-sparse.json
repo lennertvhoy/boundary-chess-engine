@@ -1,0 +1,29 @@
+{
+  "name": "Compat: mixed endgame sparse",
+  "category": "hydrochess-compat",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [0, 0], "radius": 8 },
+  "position": {
+    "pieces": [
+      { "piece": "K", "at": [8, 8] },
+      { "piece": "k", "at": [0, 0] },
+      { "piece": "Q", "at": [-4, 2] },
+      { "piece": "R", "at": [-5, -1] },
+      { "piece": "B", "at": [3, -4] },
+      { "piece": "N", "at": [-2, 3] },
+      { "piece": "P", "at": [2, 1] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "queen-restrict-escape",
+      "from": [-4, 2],
+      "to": [-2, 2],
+      "note": "Queen steps closer to restrict the black king's northern escape."
+    }
+  ],
+  "expected": {
+    "qualitative": "Engines may disagree; the position is open and evaluation-sensitive."
+  },
+  "notes": "Mixed-piece sparse endgame with a larger window to give both engines room to choose."
+}

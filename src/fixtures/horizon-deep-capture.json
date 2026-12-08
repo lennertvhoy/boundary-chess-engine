@@ -1,0 +1,47 @@
+{
+  "name": "Horizon deep capture",
+  "category": "horizon-stress",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [0, 0], "radius": 8 },
+  "position": {
+    "pieces": [
+      { "piece": "k", "at": [0, 0] },
+      { "piece": "K", "at": [7, 7] },
+      { "piece": "R", "at": [0, -30] },
+      { "piece": "p", "at": [0, -12] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "deep-capture",
+      "from": [0, -30],
+      "to": [0, -12],
+      "note": "Capture 12 files below the defender king, far outside the radius-8 window. Arriving here also delivers check; the event layer records the capture kind first."
+    },
+    {
+      "id": "quiet-rook-step",
+      "from": [0, -30],
+      "to": [0, -28],
+      "note": "Quiet step that stays entirely outside the window."
+    },
+    {
+      "id": "king-step",
+      "from": [7, 7],
+      "to": [7, 6],
+      "note": "In-window alternative for contrast."
+    }
+  ],
+  "expected": {
+    "qualitative": "The plain window-bounded generator produces zero moves for the rook's north family because every destination lies below the window edge; the symbolic layer must still propose and search the deep capture.",
+    "symbolicEvents": {
+      "windowRadius": 8,
+      "beyondWindowEventMoves": [
+        { "from": [0, -30], "to": [0, -12], "kind": "Capture" }
+      ],
+      "minBeyondWindowEventMoves": 1,
+      "minBoundedWithReportedTailFamilies": 1,
+      "minUnresolvedUnboundedFamilies": 3
+    }
+  },
+  "notes": "ICE-031A horizon-stressing fixture: captures beyond the analysis window (addresses earlier corpus gap with 0 beyond-window events)."
+}

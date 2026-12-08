@@ -1,0 +1,40 @@
+{
+  "name": "Bishop diagonal gate closure",
+  "category": "king-containment",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [0, 0], "radius": 5 },
+  "position": {
+    "pieces": [
+      { "piece": "k", "at": [0, 0] },
+      { "piece": "K", "at": [7, -7] },
+      { "piece": "B", "at": [-4, -2] },
+      { "piece": "R", "at": [2, -4] },
+      { "piece": "Q", "at": [-5, 1] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "diagonal-gate",
+      "from": [-4, -2],
+      "to": [-2, 0],
+      "note": "Bishop occupies a diagonal gate square near the king's west escape."
+    },
+    {
+      "id": "long-bishop-display",
+      "from": [-4, -2],
+      "to": [-8, -6],
+      "note": "A long diagonal move that looks active but should be outside the local cage."
+    },
+    {
+      "id": "rook-check-line",
+      "from": [2, -4],
+      "to": [2, 0],
+      "note": "Rook creates direct line pressure but may not seal the escape component."
+    }
+  ],
+  "expected": {
+    "qualitative": "Topology should prefer moves that reduce connected king escape, not just long-range aesthetics."
+  },
+  "notes": "Diagonal ray sanity and local gate closure."
+}
+

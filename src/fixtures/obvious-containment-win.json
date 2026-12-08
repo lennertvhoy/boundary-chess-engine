@@ -1,0 +1,40 @@
+{
+  "name": "Obvious containment win: rook clamp closes the box",
+  "category": "king-containment",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [0, 0], "radius": 5 },
+  "position": {
+    "pieces": [
+      { "piece": "k", "at": [0, 0] },
+      { "piece": "K", "at": [8, 8] },
+      { "piece": "Q", "at": [-4, 3] },
+      { "piece": "R", "at": [0, -5] },
+      { "piece": "B", "at": [4, 4] },
+      { "piece": "N", "at": [-2, -1] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "close-top-gate",
+      "from": [-4, 3],
+      "to": [0, 3],
+      "note": "Queen joins the rook file and bishop diagonal to close a visible northern gate."
+    },
+    {
+      "id": "rook-bottom-clamp",
+      "from": [0, -5],
+      "to": [0, -1],
+      "note": "A direct rook clamp reduces the king region, ports, and boundary leaks at once."
+    },
+    {
+      "id": "queen-flank-drift",
+      "from": [-4, 3],
+      "to": [-5, 4],
+      "note": "A legal queen drift that preserves activity while abandoning the gate."
+    }
+  ],
+  "expected": {
+    "qualitative": "A direct rook clamp should be visibly and numerically better than a small gate shift or drift."
+  },
+  "notes": "Required new fixture type: obvious containment win."
+}

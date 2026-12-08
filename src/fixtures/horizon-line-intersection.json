@@ -1,0 +1,47 @@
+{
+  "name": "Horizon line intersection and far check",
+  "category": "horizon-stress",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [0, 0], "radius": 8 },
+  "position": {
+    "pieces": [
+      { "piece": "k", "at": [0, 0] },
+      { "piece": "K", "at": [7, 7] },
+      { "piece": "R", "at": [-30, -3] },
+      { "piece": "b", "at": [20, 17] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "contested-hub-east",
+      "from": [-30, -3],
+      "to": [40, -3],
+      "note": "Crossing of the rook's open rank with the enemy bishop's anti-diagonal, 40 files from the window center."
+    },
+    {
+      "id": "far-rank-check",
+      "from": [-30, -3],
+      "to": [-30, 0],
+      "note": "Step onto the defender's rank far outside the window; the path to the king is clear, so this is a long-range check."
+    },
+    {
+      "id": "king-step",
+      "from": [7, 7],
+      "to": [7, 6],
+      "note": "In-window alternative for contrast."
+    }
+  ],
+  "expected": {
+    "qualitative": "All four rook rays are unbounded and start outside the window, so the plain generator yields nothing. The event layer must materialize the contested line intersections and the rank check that sit beyond the horizon.",
+    "symbolicEvents": {
+      "windowRadius": 8,
+      "beyondWindowEventMoves": [
+        { "from": [-30, -3], "to": [-30, 0], "kind": "Check" },
+        { "from": [-30, -3], "to": [40, -3], "kind": "LineIntersection" }
+      ],
+      "minBeyondWindowEventMoves": 4,
+      "minUnresolvedUnboundedFamilies": 4
+    }
+  },
+  "notes": "ICE-031A horizon-stressing fixture: off-window checks and enemy-slider line intersections on unbounded families."
+}

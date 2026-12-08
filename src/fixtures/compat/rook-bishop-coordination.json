@@ -1,0 +1,26 @@
+{
+  "name": "Compat: rook and bishop coordination",
+  "category": "hydrochess-compat",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [0, 0], "radius": 6 },
+  "position": {
+    "pieces": [
+      { "piece": "K", "at": [7, 7] },
+      { "piece": "k", "at": [2, 2] },
+      { "piece": "R", "at": [-4, 0] },
+      { "piece": "B", "at": [3, -3] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "rook-clamp-file",
+      "from": [-4, 0],
+      "to": [0, 0],
+      "note": "Rook moves to the central file; deliberately inside the window but must not be a royal capture."
+    }
+  ],
+  "expected": {
+    "qualitative": "Engines should select a non-capturing coordination move; exact move may differ."
+  },
+  "notes": "Rook and bishop work together to restrict the black king's escape. The rook candidate moves to the central file inside the window and is not a royal capture; if an engine generates a capture it will be classified appropriately."
+}

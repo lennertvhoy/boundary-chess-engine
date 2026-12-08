@@ -1,0 +1,29 @@
+{
+  "name": "Compat: queen containment, safe king",
+  "category": "hydrochess-compat",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [0, 0], "radius": 4 },
+  "position": {
+    "pieces": [
+      { "piece": "k", "at": [0, 0] },
+      { "piece": "K", "at": [7, 7] },
+      { "piece": "Q", "at": [-3, 2] },
+      { "piece": "R", "at": [-3, -1] },
+      { "piece": "B", "at": [2, -3] },
+      { "piece": "N", "at": [-2, -2] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "close-north-gate",
+      "from": [-3, 2],
+      "to": [0, 2],
+      "note": "Queen shifts onto the central rank to restrict the black king's northern escape."
+    }
+  ],
+  "expected": {
+    "bestMoveId": "close-north-gate",
+    "qualitative": "A cage move should be preferred over drift, and the black king must not be in check initially."
+  },
+  "notes": "HydroChess-compatible variant of example-containment where the black king starts out of check."
+}

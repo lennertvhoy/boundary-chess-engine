@@ -1,0 +1,23 @@
+[package]
+name = "infinite-chess-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+chrono.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.10.9"
+thiserror.workspace = true
+walkdir.workspace = true
+
+[dev-dependencies]
+criterion = { workspace = true }
+tempfile = "3.23.0"
+
+[[bench]]
+name = "topology"
+harness = false

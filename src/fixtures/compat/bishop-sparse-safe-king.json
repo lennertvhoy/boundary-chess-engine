@@ -1,0 +1,25 @@
+{
+  "name": "Compat: bishop sparse, safe king",
+  "category": "hydrochess-compat",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [0, 0], "radius": 6 },
+  "position": {
+    "pieces": [
+      { "piece": "K", "at": [7, 7] },
+      { "piece": "k", "at": [2, 1] },
+      { "piece": "B", "at": [3, -3] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "bishop-diagonal-closer",
+      "from": [3, -3],
+      "to": [2, -2],
+      "note": "Bishop steps diagonally closer without giving check."
+    }
+  ],
+  "expected": {
+    "qualitative": "Engines should select a legal bishop or king move; exact move may differ."
+  },
+  "notes": "Sparse bishop-only interaction; black king is safe."
+}

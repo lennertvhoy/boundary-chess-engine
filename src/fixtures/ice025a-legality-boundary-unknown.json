@@ -1,0 +1,31 @@
+{
+  "name": "ICE-025A legality: knight moves to window boundary are uncertain",
+  "category": "legality",
+  "sideToAnalyze": "black",
+  "analysisWindow": { "center": [0, 0], "radius": 1 },
+  "position": {
+    "pieces": [
+      { "piece": "K", "at": [0, 0] },
+      { "piece": "n", "at": [0, -1] },
+      { "piece": "k", "at": [10, 10] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "step-north-east",
+      "from": [0, -1],
+      "to": [1, 1],
+      "note": "Knight lands on the window boundary; legality is uncertain beyond the bounded window."
+    },
+    {
+      "id": "step-north-west",
+      "from": [0, -1],
+      "to": [-1, 1],
+      "note": "Knight lands on the opposite window boundary."
+    }
+  ],
+  "expected": {
+    "qualitative": "Every generated knight destination touches the window boundary, so all root moves are flagged with unknown boundary legality."
+  },
+  "notes": "Regression fixture for ICE-025A: window boundary moves are reported as legality-unknown, not silently treated as legal truth."
+}

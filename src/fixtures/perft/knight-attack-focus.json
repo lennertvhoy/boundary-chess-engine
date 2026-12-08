@@ -1,0 +1,35 @@
+{
+  "name": "Check: knight gives check and can be captured by queen",
+  "category": "perft-knight-attack",
+  "sideToAnalyze": "white",
+  "compatMode": "finiteStandard",
+  "castlingRights": {
+    "whiteKingside": false,
+    "whiteQueenside": false,
+    "blackKingside": false,
+    "blackQueenside": false
+  },
+  "analysisWindow": { "center": [5, 5], "radius": 4 },
+  "position": {
+    "pieces": [
+      { "piece": "K", "at": [5, 1] },
+      { "piece": "Q", "at": [5, 4] },
+      { "piece": "n", "at": [4, 3] },
+      { "piece": "k", "at": [8, 8] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "queen-captures-knight",
+      "from": [5, 4],
+      "to": [4, 3],
+      "note": "Queen captures the checking knight."
+    }
+  ],
+  "expected": {
+    "qualitative": "Depth 1 verified count = 5 (4 king escapes + 1 queen capture on d3). Knight checks cannot be blocked.",
+    "perftDepth": 1,
+    "perftNodes": 5
+  },
+  "notes": "Finite-standard-board smoke fixture: knight check can be answered by king escape or capture."
+}

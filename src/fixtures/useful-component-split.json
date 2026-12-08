@@ -1,0 +1,41 @@
+{
+  "name": "Useful component split: knight forks the corridor",
+  "category": "king-containment",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [0, 0], "radius": 6 },
+  "position": {
+    "pieces": [
+      { "piece": "k", "at": [0, 0] },
+      { "piece": "K", "at": [9, 9] },
+      { "piece": "Q", "at": [-6, 2] },
+      { "piece": "R", "at": [2, -6] },
+      { "piece": "R", "at": [-2, 6] },
+      { "piece": "B", "at": [5, 5] },
+      { "piece": "N", "at": [-1, -2] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "split-central-corridor",
+      "from": [-6, 2],
+      "to": [0, 2],
+      "note": "Queen cuts across a corridor and should create a useful component split."
+    },
+    {
+      "id": "lower-rank-wall",
+      "from": [2, -6],
+      "to": [2, -1],
+      "note": "Rook builds a lower wall without cutting the central corridor as directly."
+    },
+    {
+      "id": "knight-split-cover",
+      "from": [-1, -2],
+      "to": [1, -1],
+      "note": "A local knight cover move that reduces ports and splits the king-reachable safe region."
+    }
+  ],
+  "expected": {
+    "qualitative": "Component and boundary overlays should show the knight-created split as distinct from cosmetic wall moves."
+  },
+  "notes": "Required new fixture type: component split that appears genuinely useful."
+}

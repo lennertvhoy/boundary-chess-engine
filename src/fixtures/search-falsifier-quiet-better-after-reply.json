@@ -1,0 +1,32 @@
+{
+  "name": "Search falsifier: quiet move is better after the reply",
+  "category": "search-falsifier",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [0, 0], "radius": 5 },
+  "position": {
+    "pieces": [
+      { "piece": "k", "at": [0, 0] },
+      { "piece": "K", "at": [10, 10] },
+      { "piece": "R", "at": [-3, 0] },
+      { "piece": "N", "at": [2, 3] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "loud-rook-check",
+      "from": [-3, 0],
+      "to": [-1, 0],
+      "note": "Rook gives check from next to the king, but the king can capture it next ply."
+    },
+    {
+      "id": "quiet-knight-central",
+      "from": [2, 3],
+      "to": [1, 1],
+      "note": "Knight centralizes safely and controls more squares after the king reply."
+    }
+  ],
+  "expected": {
+    "qualitative": "The loud check looks good one-ply, but a 2-ply search should prefer the quiet knight move that does not drop material."
+  },
+  "notes": "Falsifier fixture: one-ply ranking can be distracted by loud checks; search should prefer the sound quiet move."
+}

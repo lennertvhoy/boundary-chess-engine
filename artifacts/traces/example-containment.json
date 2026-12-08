@@ -1,0 +1,2717 @@
+{
+  "schema_version": "infinite-chess.trace.v1",
+  "fixture_id": "example-containment",
+  "fixture_name": "Example containment: queen closes north escape cone",
+  "source_fixture_path": "src/fixtures/example-containment.json",
+  "analyzed_at": "2026-06-17T16:34:07.269489865Z",
+  "side_to_analyze": "white",
+  "defender_side": "black",
+  "defender_king": {
+    "x": 0,
+    "y": 0
+  },
+  "analysis_window": {
+    "minX": -4,
+    "maxX": 4,
+    "minY": -4,
+    "maxY": 4
+  },
+  "position": {
+    "pieces": [
+      {
+        "piece_type": "rook",
+        "color": "white",
+        "coord": {
+          "x": -3,
+          "y": 0
+        }
+      },
+      {
+        "piece_type": "queen",
+        "color": "white",
+        "coord": {
+          "x": -3,
+          "y": 3
+        }
+      },
+      {
+        "piece_type": "knight",
+        "color": "white",
+        "coord": {
+          "x": -2,
+          "y": -2
+        }
+      },
+      {
+        "piece_type": "king",
+        "color": "black",
+        "coord": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "piece_type": "bishop",
+        "color": "white",
+        "coord": {
+          "x": 3,
+          "y": -3
+        }
+      },
+      {
+        "piece_type": "king",
+        "color": "white",
+        "coord": {
+          "x": 7,
+          "y": 7
+        }
+      }
+    ]
+  },
+  "baseline_before": {
+    "metrics": {
+      "material_balance": 2050,
+      "local_king_mobility": 4,
+      "naive_safe_square_count": 45
+    },
+    "score": 1925
+  },
+  "topology_before": {
+    "safe_square_count": 45,
+    "components": 5,
+    "king_reachable_components": 1,
+    "king_reachable_safe_count": 36,
+    "king_escape_port_count": 4,
+    "king_reachable_boundary_count": 9,
+    "component_samples": [
+      {
+        "id": 0,
+        "size": 36,
+        "touches_boundary": true,
+        "boundary_square_count": 9,
+        "sample_squares": [
+          "-1,-1",
+          "-1,-2",
+          "-1,-3",
+          "-1,2",
+          "-2,-1",
+          "-2,-2",
+          "-2,-3",
+          "-2,-4",
+          "-2,1",
+          "0,-2",
+          "0,-4",
+          "0,1"
+        ]
+      },
+      {
+        "id": 1,
+        "size": 6,
+        "touches_boundary": true,
+        "boundary_square_count": 6,
+        "sample_squares": [
+          "-1,4",
+          "0,4",
+          "1,4",
+          "2,4",
+          "3,4",
+          "4,4"
+        ]
+      },
+      {
+        "id": 2,
+        "size": 1,
+        "touches_boundary": true,
+        "boundary_square_count": 1,
+        "sample_squares": [
+          "-4,-2"
+        ]
+      },
+      {
+        "id": 3,
+        "size": 1,
+        "touches_boundary": true,
+        "boundary_square_count": 1,
+        "sample_squares": [
+          "-4,-4"
+        ]
+      },
+      {
+        "id": 4,
+        "size": 1,
+        "touches_boundary": true,
+        "boundary_square_count": 1,
+        "sample_squares": [
+          "-4,1"
+        ]
+      }
+    ],
+    "safe_squares": [
+      {
+        "x": -4,
+        "y": -4
+      },
+      {
+        "x": -4,
+        "y": -2
+      },
+      {
+        "x": -4,
+        "y": 1
+      },
+      {
+        "x": -2,
+        "y": -4
+      },
+      {
+        "x": -2,
+        "y": -3
+      },
+      {
+        "x": -2,
+        "y": -2
+      },
+      {
+        "x": -2,
+        "y": -1
+      },
+      {
+        "x": -2,
+        "y": 1
+      },
+      {
+        "x": -1,
+        "y": -3
+      },
+      {
+        "x": -1,
+        "y": -2
+      },
+      {
+        "x": -1,
+        "y": -1
+      },
+      {
+        "x": -1,
+        "y": 2
+      },
+      {
+        "x": -1,
+        "y": 4
+      },
+      {
+        "x": 0,
+        "y": -4
+      },
+      {
+        "x": 0,
+        "y": -2
+      },
+      {
+        "x": 0,
+        "y": 1
+      },
+      {
+        "x": 0,
+        "y": 2
+      },
+      {
+        "x": 0,
+        "y": 4
+      },
+      {
+        "x": 1,
+        "y": -4
+      },
+      {
+        "x": 1,
+        "y": -3
+      },
+      {
+        "x": 1,
+        "y": -2
+      },
+      {
+        "x": 1,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 1
+      },
+      {
+        "x": 1,
+        "y": 2
+      },
+      {
+        "x": 1,
+        "y": 4
+      },
+      {
+        "x": 2,
+        "y": -3
+      },
+      {
+        "x": 2,
+        "y": -1
+      },
+      {
+        "x": 2,
+        "y": 0
+      },
+      {
+        "x": 2,
+        "y": 1
+      },
+      {
+        "x": 2,
+        "y": 2
+      },
+      {
+        "x": 2,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": -4
+      },
+      {
+        "x": 3,
+        "y": -3
+      },
+      {
+        "x": 3,
+        "y": -2
+      },
+      {
+        "x": 3,
+        "y": -1
+      },
+      {
+        "x": 3,
+        "y": 0
+      },
+      {
+        "x": 3,
+        "y": 1
+      },
+      {
+        "x": 3,
+        "y": 2
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 4,
+        "y": -3
+      },
+      {
+        "x": 4,
+        "y": -1
+      },
+      {
+        "x": 4,
+        "y": 0
+      },
+      {
+        "x": 4,
+        "y": 1
+      },
+      {
+        "x": 4,
+        "y": 2
+      },
+      {
+        "x": 4,
+        "y": 4
+      }
+    ]
+  },
+  "attack_rays_before": [
+    {
+      "attacker": {
+        "x": -3,
+        "y": 0
+      },
+      "attacker_type": "rook",
+      "target": {
+        "x": -4,
+        "y": 0
+      },
+      "squares": [
+        {
+          "x": -4,
+          "y": 0
+        }
+      ],
+      "blocked_by": null
+    },
+    {
+      "attacker": {
+        "x": -3,
+        "y": 0
+      },
+      "attacker_type": "rook",
+      "target": {
+        "x": -3,
+        "y": -4
+      },
+      "squares": [
+        {
+          "x": -3,
+          "y": -1
+        },
+        {
+          "x": -3,
+          "y": -2
+        },
+        {
+          "x": -3,
+          "y": -3
+        },
+        {
+          "x": -3,
+          "y": -4
+        }
+      ],
+      "blocked_by": null
+    },
+    {
+      "attacker": {
+        "x": -3,
+        "y": 0
+      },
+      "attacker_type": "rook",
+      "target": {
+        "x": -3,
+        "y": 3
+      },
+      "squares": [
+        {
+          "x": -3,
+          "y": 1
+        },
+        {
+          "x": -3,
+          "y": 2
+        },
+        {
+          "x": -3,
+          "y": 3
+        }
+      ],
+      "blocked_by": {
+        "x": -3,
+        "y": 3
+      }
+    },
+    {
+      "attacker": {
+        "x": -3,
+        "y": 0
+      },
+      "attacker_type": "rook",
+      "target": {
+        "x": 0,
+        "y": 0
+      },
+      "squares": [
+        {
+          "x": -2,
+          "y": 0
+        },
+        {
+          "x": -1,
+          "y": 0
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "blocked_by": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "attacker": {
+        "x": -3,
+        "y": 3
+      },
+      "attacker_type": "queen",
+      "target": {
+        "x": -4,
+        "y": 2
+      },
+      "squares": [
+        {
+          "x": -4,
+          "y": 2
+        }
+      ],
+      "blocked_by": null
+    },
+    {
+      "attacker": {
+        "x": -3,
+        "y": 3
+      },
+      "attacker_type": "queen",
+      "target": {
+        "x": -4,
+        "y": 3
+      },
+      "squares": [
+        {
+          "x": -4,
+          "y": 3
+        }
+      ],
+      "blocked_by": null
+    },
+    {
+      "attacker": {
+        "x": -3,
+        "y": 3
+      },
+      "attacker_type": "queen",
+      "target": {
+        "x": -4,
+        "y": 4
+      },
+      "squares": [
+        {
+          "x": -4,
+          "y": 4
+        }
+      ],
+      "blocked_by": null
+    },
+    {
+      "attacker": {
+        "x": -3,
+        "y": 3
+      },
+      "attacker_type": "queen",
+      "target": {
+        "x": -3,
+        "y": 0
+      },
+      "squares": [
+        {
+          "x": -3,
+          "y": 2
+        },
+        {
+          "x": -3,
+          "y": 1
+        },
+        {
+          "x": -3,
+          "y": 0
+        }
+      ],
+      "blocked_by": {
+        "x": -3,
+        "y": 0
+      }
+    },
+    {
+      "attacker": {
+        "x": -3,
+        "y": 3
+      },
+      "attacker_type": "queen",
+      "target": {
+        "x": -3,
+        "y": 4
+      },
+      "squares": [
+        {
+          "x": -3,
+          "y": 4
+        }
+      ],
+      "blocked_by": null
+    },
+    {
+      "attacker": {
+        "x": -3,
+        "y": 3
+      },
+      "attacker_type": "queen",
+      "target": {
+        "x": -2,
+        "y": 4
+      },
+      "squares": [
+        {
+          "x": -2,
+          "y": 4
+        }
+      ],
+      "blocked_by": null
+    },
+    {
+      "attacker": {
+        "x": -3,
+        "y": 3
+      },
+      "attacker_type": "queen",
+      "target": {
+        "x": 0,
+        "y": 0
+      },
+      "squares": [
+        {
+          "x": -2,
+          "y": 2
+        },
+        {
+          "x": -1,
+          "y": 1
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "blocked_by": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "attacker": {
+        "x": -3,
+        "y": 3
+      },
+      "attacker_type": "queen",
+      "target": {
+        "x": 4,
+        "y": 3
+      },
+      "squares": [
+        {
+          "x": -2,
+          "y": 3
+        },
+        {
+          "x": -1,
+          "y": 3
+        },
+        {
+          "x": 0,
+          "y": 3
+        },
+        {
+          "x": 1,
+          "y": 3
+        },
+        {
+          "x": 2,
+          "y": 3
+        },
+        {
+          "x": 3,
+          "y": 3
+        },
+        {
+          "x": 4,
+          "y": 3
+        }
+      ],
+      "blocked_by": null
+    },
+    {
+      "attacker": {
+        "x": 3,
+        "y": -3
+      },
+      "attacker_type": "bishop",
+      "target": {
+        "x": 0,
+        "y": 0
+      },
+      "squares": [
+        {
+          "x": 2,
+          "y": -2
+        },
+        {
+          "x": 1,
+          "y": -1
+        },
+        {
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "blocked_by": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "attacker": {
+        "x": 3,
+        "y": -3
+      },
+      "attacker_type": "bishop",
+      "target": {
+        "x": 2,
+        "y": -4
+      },
+      "squares": [
+        {
+          "x": 2,
+          "y": -4
+        }
+      ],
+      "blocked_by": null
+    },
+    {
+      "attacker": {
+        "x": 3,
+        "y": -3
+      },
+      "attacker_type": "bishop",
+      "target": {
+        "x": 4,
+        "y": -4
+      },
+      "squares": [
+        {
+          "x": 4,
+          "y": -4
+        }
+      ],
+      "blocked_by": null
+    },
+    {
+      "attacker": {
+        "x": 3,
+        "y": -3
+      },
+      "attacker_type": "bishop",
+      "target": {
+        "x": 4,
+        "y": -2
+      },
+      "squares": [
+        {
+          "x": 4,
+          "y": -2
+        }
+      ],
+      "blocked_by": null
+    }
+  ],
+  "candidates": [
+    {
+      "id": "close-north-gate",
+      "move": {
+        "id": "close-north-gate",
+        "from": {
+          "x": -3,
+          "y": 3
+        },
+        "to": {
+          "x": 0,
+          "y": 3
+        },
+        "note": "Queen shifts onto the central file and should reduce the king's northern escape graph."
+      },
+      "semilegal": true,
+      "rejection_reason": null,
+      "baseline_after": {
+        "metrics": {
+          "material_balance": 2050,
+          "local_king_mobility": 4,
+          "naive_safe_square_count": 40
+        },
+        "score": 1930
+      },
+      "topology_after": {
+        "safe_square_count": 40,
+        "components": 9,
+        "king_reachable_components": 2,
+        "king_reachable_safe_count": 30,
+        "king_escape_port_count": 4,
+        "king_reachable_boundary_count": 8,
+        "component_samples": [
+          {
+            "id": 0,
+            "size": 28,
+            "touches_boundary": true,
+            "boundary_square_count": 8,
+            "sample_squares": [
+              "-1,-1",
+              "-1,-2",
+              "-1,-3",
+              "-2,-1",
+              "-2,-2",
+              "-2,-3",
+              "-2,-4",
+              "0,-2",
+              "0,-4",
+              "1,-2",
+              "1,-3",
+              "1,-4"
+            ]
+          },
+          {
+            "id": 1,
+            "size": 2,
+            "touches_boundary": false,
+            "boundary_square_count": 0,
+            "sample_squares": [
+              "-1,1",
+              "-2,2"
+            ]
+          },
+          {
+            "id": 2,
+            "size": 1,
+            "touches_boundary": true,
+            "boundary_square_count": 1,
+            "sample_squares": [
+              "-2,4"
+            ]
+          },
+          {
+            "id": 3,
+            "size": 1,
+            "touches_boundary": true,
+            "boundary_square_count": 1,
+            "sample_squares": [
+              "-4,-2"
+            ]
+          },
+          {
+            "id": 4,
+            "size": 1,
+            "touches_boundary": true,
+            "boundary_square_count": 1,
+            "sample_squares": [
+              "-4,-4"
+            ]
+          },
+          {
+            "id": 5,
+            "size": 2,
+            "touches_boundary": true,
+            "boundary_square_count": 2,
+            "sample_squares": [
+              "-4,1",
+              "-4,2"
+            ]
+          },
+          {
+            "id": 6,
+            "size": 1,
+            "touches_boundary": true,
+            "boundary_square_count": 1,
+            "sample_squares": [
+              "-4,4"
+            ]
+          },
+          {
+            "id": 7,
+            "size": 1,
+            "touches_boundary": false,
+            "boundary_square_count": 0,
+            "sample_squares": [
+              "0,3"
+            ]
+          },
+          {
+            "id": 8,
+            "size": 3,
+            "touches_boundary": true,
+            "boundary_square_count": 3,
+            "sample_squares": [
+              "2,4",
+              "3,4",
+              "4,4"
+            ]
+          }
+        ],
+        "safe_squares": [
+          {
+            "x": -4,
+            "y": -4
+          },
+          {
+            "x": -4,
+            "y": -2
+          },
+          {
+            "x": -4,
+            "y": 1
+          },
+          {
+            "x": -4,
+            "y": 2
+          },
+          {
+            "x": -4,
+            "y": 4
+          },
+          {
+            "x": -2,
+            "y": -4
+          },
+          {
+            "x": -2,
+            "y": -3
+          },
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": -2,
+            "y": -1
+          },
+          {
+            "x": -2,
+            "y": 2
+          },
+          {
+            "x": -2,
+            "y": 4
+          },
+          {
+            "x": -1,
+            "y": -3
+          },
+          {
+            "x": -1,
+            "y": -2
+          },
+          {
+            "x": -1,
+            "y": -1
+          },
+          {
+            "x": -1,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": -4
+          },
+          {
+            "x": 0,
+            "y": -2
+          },
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": -4
+          },
+          {
+            "x": 1,
+            "y": -3
+          },
+          {
+            "x": 1,
+            "y": -2
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": -3
+          },
+          {
+            "x": 2,
+            "y": -1
+          },
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": -4
+          },
+          {
+            "x": 3,
+            "y": -3
+          },
+          {
+            "x": 3,
+            "y": -2
+          },
+          {
+            "x": 3,
+            "y": -1
+          },
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": -3
+          },
+          {
+            "x": 4,
+            "y": 0
+          },
+          {
+            "x": 4,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 4
+          }
+        ]
+      },
+      "attack_rays_after": [
+        {
+          "attacker": {
+            "x": -3,
+            "y": 0
+          },
+          "attacker_type": "rook",
+          "target": {
+            "x": -4,
+            "y": 0
+          },
+          "squares": [
+            {
+              "x": -4,
+              "y": 0
+            }
+          ],
+          "blocked_by": null
+        },
+        {
+          "attacker": {
+            "x": -3,
+            "y": 0
+          },
+          "attacker_type": "rook",
+          "target": {
+            "x": -3,
+            "y": -4
+          },
+          "squares": [
+            {
+              "x": -3,
+              "y": -1
+            },
+            {
+              "x": -3,
+              "y": -2
+            },
+            {
+              "x": -3,
+              "y": -3
+            },
+            {
+              "x": -3,
+              "y": -4
+            }
+          ],
+          "blocked_by": null
+        },
+        {
+          "attacker": {
+            "x": -3,
+            "y": 0
+          },
+          "attacker_type": "rook",
+          "target": {
+            "x": -3,
+            "y": 4
+          },
+          "squares": [
+            {
+              "x": -3,
+              "y": 1
+            },
+            {
+              "x": -3,
+              "y": 2
+            },
+            {
+              "x": -3,
+              "y": 3
+            },
+            {
+              "x": -3,
+              "y": 4
+            }
+          ],
+          "blocked_by": null
+        },
+        {
+          "attacker": {
+            "x": -3,
+            "y": 0
+          },
+          "attacker_type": "rook",
+          "target": {
+            "x": 0,
+            "y": 0
+          },
+          "squares": [
+            {
+              "x": -2,
+              "y": 0
+            },
+            {
+              "x": -1,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "blocked_by": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "attacker": {
+            "x": 0,
+            "y": 3
+          },
+          "attacker_type": "queen",
+          "target": {
+            "x": -4,
+            "y": 3
+          },
+          "squares": [
+            {
+              "x": -1,
+              "y": 3
+            },
+            {
+              "x": -2,
+              "y": 3
+            },
+            {
+              "x": -3,
+              "y": 3
+            },
+            {
+              "x": -4,
+              "y": 3
+            }
+          ],
+          "blocked_by": null
+        },
+        {
+          "attacker": {
+            "x": 0,
+            "y": 3
+          },
+          "attacker_type": "queen",
+          "target": {
+            "x": -3,
+            "y": 0
+          },
+          "squares": [
+            {
+              "x": -1,
+              "y": 2
+            },
+            {
+              "x": -2,
+              "y": 1
+            },
+            {
+              "x": -3,
+              "y": 0
+            }
+          ],
+          "blocked_by": {
+            "x": -3,
+            "y": 0
+          }
+        },
+        {
+          "attacker": {
+            "x": 0,
+            "y": 3
+          },
+          "attacker_type": "queen",
+          "target": {
+            "x": -1,
+            "y": 4
+          },
+          "squares": [
+            {
+              "x": -1,
+              "y": 4
+            }
+          ],
+          "blocked_by": null
+        },
+        {
+          "attacker": {
+            "x": 0,
+            "y": 3
+          },
+          "attacker_type": "queen",
+          "target": {
+            "x": 0,
+            "y": 0
+          },
+          "squares": [
+            {
+              "x": 0,
+              "y": 2
+            },
+            {
+              "x": 0,
+              "y": 1
+            },
+            {
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "blocked_by": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "attacker": {
+            "x": 0,
+            "y": 3
+          },
+          "attacker_type": "queen",
+          "target": {
+            "x": 0,
+            "y": 4
+          },
+          "squares": [
+            {
+              "x": 0,
+              "y": 4
+            }
+          ],
+          "blocked_by": null
+        },
+        {
+          "attacker": {
+            "x": 0,
+            "y": 3
+          },
+          "attacker_type": "queen",
+          "target": {
+            "x": 1,
+            "y": 4
+          },
+          "squares": [
+            {
+              "x": 1,
+              "y": 4
+            }
+          ],
+          "blocked_by": null
+        },
+        {
+          "attacker": {
+            "x": 0,
+            "y": 3
+          },
+          "attacker_type": "queen",
+          "target": {
+            "x": 4,
+            "y": -1
+          },
+          "squares": [
+            {
+              "x": 1,
+              "y": 2
+            },
+            {
+              "x": 2,
+              "y": 1
+            },
+            {
+              "x": 3,
+              "y": 0
+            },
+            {
+              "x": 4,
+              "y": -1
+            }
+          ],
+          "blocked_by": null
+        },
+        {
+          "attacker": {
+            "x": 0,
+            "y": 3
+          },
+          "attacker_type": "queen",
+          "target": {
+            "x": 4,
+            "y": 3
+          },
+          "squares": [
+            {
+              "x": 1,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 3,
+              "y": 3
+            },
+            {
+              "x": 4,
+              "y": 3
+            }
+          ],
+          "blocked_by": null
+        },
+        {
+          "attacker": {
+            "x": 3,
+            "y": -3
+          },
+          "attacker_type": "bishop",
+          "target": {
+            "x": 0,
+            "y": 0
+          },
+          "squares": [
+            {
+              "x": 2,
+              "y": -2
+            },
+            {
+              "x": 1,
+              "y": -1
+            },
+            {
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "blocked_by": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "attacker": {
+            "x": 3,
+            "y": -3
+          },
+          "attacker_type": "bishop",
+          "target": {
+            "x": 2,
+            "y": -4
+          },
+          "squares": [
+            {
+              "x": 2,
+              "y": -4
+            }
+          ],
+          "blocked_by": null
+        },
+        {
+          "attacker": {
+            "x": 3,
+            "y": -3
+          },
+          "attacker_type": "bishop",
+          "target": {
+            "x": 4,
+            "y": -4
+          },
+          "squares": [
+            {
+              "x": 4,
+              "y": -4
+            }
+          ],
+          "blocked_by": null
+        },
+        {
+          "attacker": {
+            "x": 3,
+            "y": -3
+          },
+          "attacker_type": "bishop",
+          "target": {
+            "x": 4,
+            "y": -2
+          },
+          "squares": [
+            {
+              "x": 4,
+              "y": -2
+            }
+          ],
+          "blocked_by": null
+        }
+      ],
+      "deltas": {
+        "safe_squares": 5,
+        "king_reachable_safe": 6,
+        "king_escape_ports": 0,
+        "reachable_boundary": 1,
+        "reachable_components": -1
+      },
+      "baseline_deltas": {
+        "material_delta": 0,
+        "local_king_mobility_delta": 0,
+        "naive_safe_square_delta": 5
+      },
+      "score_breakdown": {
+        "safe_squares": 5,
+        "king_reachable_safe": 12,
+        "king_escape_ports": 0,
+        "reachable_boundary": 3,
+        "split_bonus": 6,
+        "stabilization_bonus": 3,
+        "check_bonus": 4,
+        "move_risk_penalty": 0,
+        "total": 33
+      },
+      "containment_score": 33,
+      "explanation_trace": [
+        "close-north-gate: white queen -3,3>0,3 scored 33.",
+        "safe squares reduced by 5, king-reachable region reduced by 6, immediate escape ports unchanged, boundary leaks reduced by 1.",
+        "It splits the defender king into more disconnected safe-region components.",
+        "It also attacks the defender king in the resulting position.",
+        "Queen shifts onto the central file and should reduce the king's northern escape graph."
+      ]
+    },
+    {
+      "id": "quiet-away",
+      "move": {
+        "id": "quiet-away",
+        "from": {
+          "x": -3,
+          "y": 3
+        },
+        "to": {
+          "x": -4,
+          "y": 4
+        },
+        "note": "Queen moves away from the cage; this should not outrank containment."
+      },
+      "semilegal": true,
+      "rejection_reason": null,
+      "baseline_after": {
+        "metrics": {
+          "material_balance": 2050,
+          "local_king_mobility": 4,
+          "naive_safe_square_count": 44
+        },
+        "score": 1926
+      },
+      "topology_after": {
+        "safe_square_count": 44,
+        "components": 2,
+        "king_reachable_components": 1,
+        "king_reachable_safe_count": 43,
+        "king_escape_port_count": 4,
+        "king_reachable_boundary_count": 10,
+        "component_samples": [
+          {
+            "id": 0,
+            "size": 43,
+            "touches_boundary": true,
+            "boundary_square_count": 10,
+            "sample_squares": [
+              "-1,-1",
+              "-1,-2",
+              "-1,-3",
+              "-1,2",
+              "-1,3",
+              "-2,-1",
+              "-2,-2",
+              "-2,-3",
+              "-2,-4",
+              "-2,1",
+              "-2,3",
+              "0,-2"
+            ]
+          },
+          {
+            "id": 1,
+            "size": 1,
+            "touches_boundary": true,
+            "boundary_square_count": 1,
+            "sample_squares": [
+              "-4,4"
+            ]
+          }
+        ],
+        "safe_squares": [
+          {
+            "x": -4,
+            "y": 4
+          },
+          {
+            "x": -2,
+            "y": -4
+          },
+          {
+            "x": -2,
+            "y": -3
+          },
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": -2,
+            "y": -1
+          },
+          {
+            "x": -2,
+            "y": 1
+          },
+          {
+            "x": -2,
+            "y": 3
+          },
+          {
+            "x": -1,
+            "y": -3
+          },
+          {
+            "x": -1,
+            "y": -2
+          },
+          {
+            "x": -1,
+            "y": -1
+          },
+          {
+            "x": -1,
+            "y": 2
+          },
+          {
+            "x": -1,
+            "y": 3
+          },
+          {
+            "x": 0,
+            "y": -4
+          },
+          {
+            "x": 0,
+            "y": -2
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 0,
+            "y": 3
+          },
+          {
+            "x": 1,
+            "y": -4
+          },
+          {
+            "x": 1,
+            "y": -3
+          },
+          {
+            "x": 1,
+            "y": -2
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 3
+          },
+          {
+            "x": 2,
+            "y": -3
+          },
+          {
+            "x": 2,
+            "y": -1
+          },
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 3
+          },
+          {
+            "x": 3,
+            "y": -4
+          },
+          {
+            "x": 3,
+            "y": -3
+          },
+          {
+            "x": 3,
+            "y": -2
+          },
+          {
+            "x": 3,
+            "y": -1
+          },
+          {
+            "x": 3,
+            "y": 0
+          },
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 3
+          },
+          {
+            "x": 4,
+            "y": -3
+          },
+          {
+            "x": 4,
+            "y": -1
+          },
+          {
+            "x": 4,
+            "y": 0
+          },
+          {
+            "x": 4,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 3
+          }
+        ]
+      },
+      "attack_rays_after": [
+        {
+          "attacker": {
+            "x": -4,
+            "y": 4
+          },
+          "attacker_type": "queen",
+          "target": {
+            "x": -4,
+            "y": -4
+          },
+          "squares": [
+            {
+              "x": -4,
+              "y": 3
+            },
+            {
+              "x": -4,
+              "y": 2
+            },
+            {
+              "x": -4,
+              "y": 1
+            },
+            {
+              "x": -4,
+              "y": 0
+            },
+            {
+              "x": -4,
+              "y": -1
+            },
+            {
+              "x": -4,
+              "y": -2
+            },
+            {
+              "x": -4,
+              "y": -3
+            },
+            {
+              "x": -4,
+              "y": -4
+            }
+          ],
+          "blocked_by": null
+        },
+        {
+          "attacker": {
+            "x": -4,
+            "y": 4
+          },
+          "attacker_type": "queen",
+          "target": {
+            "x": 0,
+            "y": 0
+          },
+          "squares": [
+            {
+              "x": -3,
+              "y": 3
+            },
+            {
+              "x": -2,
+              "y": 2
+            },
+            {
+              "x": -1,
+              "y": 1
+            },
+            {
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "blocked_by": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "attacker": {
+            "x": -4,
+            "y": 4
+          },
+          "attacker_type": "queen",
+          "target": {
+            "x": 4,
+            "y": 4
+          },
+          "squares": [
+            {
+              "x": -3,
+              "y": 4
+            },
+            {
+              "x": -2,
+              "y": 4
+            },
+            {
+              "x": -1,
+              "y": 4
+            },
+            {
+              "x": 0,
+              "y": 4
+            },
+            {
+              "x": 1,
+              "y": 4
+            },
+            {
+              "x": 2,
+              "y": 4
+            },
+            {
+              "x": 3,
+              "y": 4
+            },
+            {
+              "x": 4,
+              "y": 4
+            }
+          ],
+          "blocked_by": null
+        },
+        {
+          "attacker": {
+            "x": -3,
+            "y": 0
+          },
+          "attacker_type": "rook",
+          "target": {
+            "x": -4,
+            "y": 0
+          },
+          "squares": [
+            {
+              "x": -4,
+              "y": 0
+            }
+          ],
+          "blocked_by": null
+        },
+        {
+          "attacker": {
+            "x": -3,
+            "y": 0
+          },
+          "attacker_type": "rook",
+          "target": {
+            "x": -3,
+            "y": -4
+          },
+          "squares": [
+            {
+              "x": -3,
+              "y": -1
+            },
+            {
+              "x": -3,
+              "y": -2
+            },
+            {
+              "x": -3,
+              "y": -3
+            },
+            {
+              "x": -3,
+              "y": -4
+            }
+          ],
+          "blocked_by": null
+        },
+        {
+          "attacker": {
+            "x": -3,
+            "y": 0
+          },
+          "attacker_type": "rook",
+          "target": {
+            "x": -3,
+            "y": 4
+          },
+          "squares": [
+            {
+              "x": -3,
+              "y": 1
+            },
+            {
+              "x": -3,
+              "y": 2
+            },
+            {
+              "x": -3,
+              "y": 3
+            },
+            {
+              "x": -3,
+              "y": 4
+            }
+          ],
+          "blocked_by": null
+        },
+        {
+          "attacker": {
+            "x": -3,
+            "y": 0
+          },
+          "attacker_type": "rook",
+          "target": {
+            "x": 0,
+            "y": 0
+          },
+          "squares": [
+            {
+              "x": -2,
+              "y": 0
+            },
+            {
+              "x": -1,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "blocked_by": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "attacker": {
+            "x": 3,
+            "y": -3
+          },
+          "attacker_type": "bishop",
+          "target": {
+            "x": 0,
+            "y": 0
+          },
+          "squares": [
+            {
+              "x": 2,
+              "y": -2
+            },
+            {
+              "x": 1,
+              "y": -1
+            },
+            {
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "blocked_by": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "attacker": {
+            "x": 3,
+            "y": -3
+          },
+          "attacker_type": "bishop",
+          "target": {
+            "x": 2,
+            "y": -4
+          },
+          "squares": [
+            {
+              "x": 2,
+              "y": -4
+            }
+          ],
+          "blocked_by": null
+        },
+        {
+          "attacker": {
+            "x": 3,
+            "y": -3
+          },
+          "attacker_type": "bishop",
+          "target": {
+            "x": 4,
+            "y": -4
+          },
+          "squares": [
+            {
+              "x": 4,
+              "y": -4
+            }
+          ],
+          "blocked_by": null
+        },
+        {
+          "attacker": {
+            "x": 3,
+            "y": -3
+          },
+          "attacker_type": "bishop",
+          "target": {
+            "x": 4,
+            "y": -2
+          },
+          "squares": [
+            {
+              "x": 4,
+              "y": -2
+            }
+          ],
+          "blocked_by": null
+        }
+      ],
+      "deltas": {
+        "safe_squares": 1,
+        "king_reachable_safe": -7,
+        "king_escape_ports": 0,
+        "reachable_boundary": -1,
+        "reachable_components": 0
+      },
+      "baseline_deltas": {
+        "material_delta": 0,
+        "local_king_mobility_delta": 0,
+        "naive_safe_square_delta": 1
+      },
+      "score_breakdown": {
+        "safe_squares": 1,
+        "king_reachable_safe": -14,
+        "king_escape_ports": 0,
+        "reachable_boundary": -3,
+        "split_bonus": 0,
+        "stabilization_bonus": 0,
+        "check_bonus": 4,
+        "move_risk_penalty": 0,
+        "total": -12
+      },
+      "containment_score": -12,
+      "explanation_trace": [
+        "quiet-away: white queen -3,3>-4,4 scored -12.",
+        "safe squares reduced by 1, king-reachable region increased by 7, immediate escape ports unchanged, boundary leaks increased by 1.",
+        "It also attacks the defender king in the resulting position.",
+        "Queen moves away from the cage; this should not outrank containment."
+      ]
+    },
+    {
+      "id": "material-check",
+      "move": {
+        "id": "material-check",
+        "from": {
+          "x": -3,
+          "y": 0
+        },
+        "to": {
+          "x": 0,
+          "y": 0
+        },
+        "note": "Illegal-looking royal capture candidate included to prove the prototype rejects fake legality."
+      },
+      "semilegal": false,
+      "rejection_reason": "Candidate -3,0>0,0 captures a king; this prototype does not model royal-capture moves as legal chess moves.",
+      "baseline_after": {
+        "metrics": {
+          "material_balance": 2050,
+          "local_king_mobility": 4,
+          "naive_safe_square_count": 45
+        },
+        "score": 1925
+      },
+      "topology_after": {
+        "safe_square_count": 45,
+        "components": 5,
+        "king_reachable_components": 1,
+        "king_reachable_safe_count": 36,
+        "king_escape_port_count": 4,
+        "king_reachable_boundary_count": 9,
+        "component_samples": [
+          {
+            "id": 0,
+            "size": 36,
+            "touches_boundary": true,
+            "boundary_square_count": 9,
+            "sample_squares": [
+              "-1,-1",
+              "-1,-2",
+              "-1,-3",
+              "-1,2",
+              "-2,-1",
+              "-2,-2",
+              "-2,-3",
+              "-2,-4",
+              "-2,1",
+              "0,-2",
+              "0,-4",
+              "0,1"
+            ]
+          },
+          {
+            "id": 1,
+            "size": 6,
+            "touches_boundary": true,
+            "boundary_square_count": 6,
+            "sample_squares": [
+              "-1,4",
+              "0,4",
+              "1,4",
+              "2,4",
+              "3,4",
+              "4,4"
+            ]
+          },
+          {
+            "id": 2,
+            "size": 1,
+            "touches_boundary": true,
+            "boundary_square_count": 1,
+            "sample_squares": [
+              "-4,-2"
+            ]
+          },
+          {
+            "id": 3,
+            "size": 1,
+            "touches_boundary": true,
+            "boundary_square_count": 1,
+            "sample_squares": [
+              "-4,-4"
+            ]
+          },
+          {
+            "id": 4,
+            "size": 1,
+            "touches_boundary": true,
+            "boundary_square_count": 1,
+            "sample_squares": [
+              "-4,1"
+            ]
+          }
+        ],
+        "safe_squares": [
+          {
+            "x": -4,
+            "y": -4
+          },
+          {
+            "x": -4,
+            "y": -2
+          },
+          {
+            "x": -4,
+            "y": 1
+          },
+          {
+            "x": -2,
+            "y": -4
+          },
+          {
+            "x": -2,
+            "y": -3
+          },
+          {
+            "x": -2,
+            "y": -2
+          },
+          {
+            "x": -2,
+            "y": -1
+          },
+          {
+            "x": -2,
+            "y": 1
+          },
+          {
+            "x": -1,
+            "y": -3
+          },
+          {
+            "x": -1,
+            "y": -2
+          },
+          {
+            "x": -1,
+            "y": -1
+          },
+          {
+            "x": -1,
+            "y": 2
+          },
+          {
+            "x": -1,
+            "y": 4
+          },
+          {
+            "x": 0,
+            "y": -4
+          },
+          {
+            "x": 0,
+            "y": -2
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 0,
+            "y": 4
+          },
+          {
+            "x": 1,
+            "y": -4
+          },
+          {
+            "x": 1,
+            "y": -3
+          },
+          {
+            "x": 1,
+            "y": -2
+          },
+          {
+            "x": 1,
+            "y": 0
+          },
+          {
+            "x": 1,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 4
+          },
+          {
+            "x": 2,
+            "y": -3
+          },
+          {
+            "x": 2,
+            "y": -1
+          },
+          {
+            "x": 2,
+            "y": 0
+          },
+          {
+            "x": 2,
+            "y": 1
+          },
+          {
+            "x": 2,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 4
+          },
+          {
+            "x": 3,
+            "y": -4
+          },
+          {
+            "x": 3,
+            "y": -3
+          },
+          {
+            "x": 3,
+            "y": -2
+          },
+          {
+            "x": 3,
+            "y": -1
+          },
+          {
+            "x": 3,
+            "y": 0
+          },
+          {
+            "x": 3,
+            "y": 1
+          },
+          {
+            "x": 3,
+            "y": 2
+          },
+          {
+            "x": 3,
+            "y": 4
+          },
+          {
+            "x": 4,
+            "y": -3
+          },
+          {
+            "x": 4,
+            "y": -1
+          },
+          {
+            "x": 4,
+            "y": 0
+          },
+          {
+            "x": 4,
+            "y": 1
+          },
+          {
+            "x": 4,
+            "y": 2
+          },
+          {
+            "x": 4,
+            "y": 4
+          }
+        ]
+      },
+      "attack_rays_after": [
+        {
+          "attacker": {
+            "x": -3,
+            "y": 0
+          },
+          "attacker_type": "rook",
+          "target": {
+            "x": -4,
+            "y": 0
+          },
+          "squares": [
+            {
+              "x": -4,
+              "y": 0
+            }
+          ],
+          "blocked_by": null
+        },
+        {
+          "attacker": {
+            "x": -3,
+            "y": 0
+          },
+          "attacker_type": "rook",
+          "target": {
+            "x": -3,
+            "y": -4
+          },
+          "squares": [
+            {
+              "x": -3,
+              "y": -1
+            },
+            {
+              "x": -3,
+              "y": -2
+            },
+            {
+              "x": -3,
+              "y": -3
+            },
+            {
+              "x": -3,
+              "y": -4
+            }
+          ],
+          "blocked_by": null
+        },
+        {
+          "attacker": {
+            "x": -3,
+            "y": 0
+          },
+          "attacker_type": "rook",
+          "target": {
+            "x": -3,
+            "y": 3
+          },
+          "squares": [
+            {
+              "x": -3,
+              "y": 1
+            },
+            {
+              "x": -3,
+              "y": 2
+            },
+            {
+              "x": -3,
+              "y": 3
+            }
+          ],
+          "blocked_by": {
+            "x": -3,
+            "y": 3
+          }
+        },
+        {
+          "attacker": {
+            "x": -3,
+            "y": 0
+          },
+          "attacker_type": "rook",
+          "target": {
+            "x": 0,
+            "y": 0
+          },
+          "squares": [
+            {
+              "x": -2,
+              "y": 0
+            },
+            {
+              "x": -1,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "blocked_by": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "attacker": {
+            "x": -3,
+            "y": 3
+          },
+          "attacker_type": "queen",
+          "target": {
+            "x": -4,
+            "y": 2
+          },
+          "squares": [
+            {
+              "x": -4,
+              "y": 2
+            }
+          ],
+          "blocked_by": null
+        },
+        {
+          "attacker": {
+            "x": -3,
+            "y": 3
+          },
+          "attacker_type": "queen",
+          "target": {
+            "x": -4,
+            "y": 3
+          },
+          "squares": [
+            {
+              "x": -4,
+              "y": 3
+            }
+          ],
+          "blocked_by": null
+        },
+        {
+          "attacker": {
+            "x": -3,
+            "y": 3
+          },
+          "attacker_type": "queen",
+          "target": {
+            "x": -4,
+            "y": 4
+          },
+          "squares": [
+            {
+              "x": -4,
+              "y": 4
+            }
+          ],
+          "blocked_by": null
+        },
+        {
+          "attacker": {
+            "x": -3,
+            "y": 3
+          },
+          "attacker_type": "queen",
+          "target": {
+            "x": -3,
+            "y": 0
+          },
+          "squares": [
+            {
+              "x": -3,
+              "y": 2
+            },
+            {
+              "x": -3,
+              "y": 1
+            },
+            {
+              "x": -3,
+              "y": 0
+            }
+          ],
+          "blocked_by": {
+            "x": -3,
+            "y": 0
+          }
+        },
+        {
+          "attacker": {
+            "x": -3,
+            "y": 3
+          },
+          "attacker_type": "queen",
+          "target": {
+            "x": -3,
+            "y": 4
+          },
+          "squares": [
+            {
+              "x": -3,
+              "y": 4
+            }
+          ],
+          "blocked_by": null
+        },
+        {
+          "attacker": {
+            "x": -3,
+            "y": 3
+          },
+          "attacker_type": "queen",
+          "target": {
+            "x": -2,
+            "y": 4
+          },
+          "squares": [
+            {
+              "x": -2,
+              "y": 4
+            }
+          ],
+          "blocked_by": null
+        },
+        {
+          "attacker": {
+            "x": -3,
+            "y": 3
+          },
+          "attacker_type": "queen",
+          "target": {
+            "x": 0,
+            "y": 0
+          },
+          "squares": [
+            {
+              "x": -2,
+              "y": 2
+            },
+            {
+              "x": -1,
+              "y": 1
+            },
+            {
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "blocked_by": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "attacker": {
+            "x": -3,
+            "y": 3
+          },
+          "attacker_type": "queen",
+          "target": {
+            "x": 4,
+            "y": 3
+          },
+          "squares": [
+            {
+              "x": -2,
+              "y": 3
+            },
+            {
+              "x": -1,
+              "y": 3
+            },
+            {
+              "x": 0,
+              "y": 3
+            },
+            {
+              "x": 1,
+              "y": 3
+            },
+            {
+              "x": 2,
+              "y": 3
+            },
+            {
+              "x": 3,
+              "y": 3
+            },
+            {
+              "x": 4,
+              "y": 3
+            }
+          ],
+          "blocked_by": null
+        },
+        {
+          "attacker": {
+            "x": 3,
+            "y": -3
+          },
+          "attacker_type": "bishop",
+          "target": {
+            "x": 0,
+            "y": 0
+          },
+          "squares": [
+            {
+              "x": 2,
+              "y": -2
+            },
+            {
+              "x": 1,
+              "y": -1
+            },
+            {
+              "x": 0,
+              "y": 0
+            }
+          ],
+          "blocked_by": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "attacker": {
+            "x": 3,
+            "y": -3
+          },
+          "attacker_type": "bishop",
+          "target": {
+            "x": 2,
+            "y": -4
+          },
+          "squares": [
+            {
+              "x": 2,
+              "y": -4
+            }
+          ],
+          "blocked_by": null
+        },
+        {
+          "attacker": {
+            "x": 3,
+            "y": -3
+          },
+          "attacker_type": "bishop",
+          "target": {
+            "x": 4,
+            "y": -4
+          },
+          "squares": [
+            {
+              "x": 4,
+              "y": -4
+            }
+          ],
+          "blocked_by": null
+        },
+        {
+          "attacker": {
+            "x": 3,
+            "y": -3
+          },
+          "attacker_type": "bishop",
+          "target": {
+            "x": 4,
+            "y": -2
+          },
+          "squares": [
+            {
+              "x": 4,
+              "y": -2
+            }
+          ],
+          "blocked_by": null
+        }
+      ],
+      "deltas": {
+        "safe_squares": 0,
+        "king_reachable_safe": 0,
+        "king_escape_ports": 0,
+        "reachable_boundary": 0,
+        "reachable_components": 0
+      },
+      "baseline_deltas": {
+        "material_delta": 0,
+        "local_king_mobility_delta": 0,
+        "naive_safe_square_delta": 0
+      },
+      "score_breakdown": {
+        "safe_squares": 0,
+        "king_reachable_safe": 0,
+        "king_escape_ports": 0,
+        "reachable_boundary": 0,
+        "split_bonus": 0,
+        "stabilization_bonus": 0,
+        "check_bonus": 0,
+        "move_risk_penalty": 0,
+        "total": null
+      },
+      "containment_score": null,
+      "explanation_trace": [
+        "material-check: -3,0>0,0 is not semilegal: Candidate -3,0>0,0 captures a king; this prototype does not model royal-capture moves as legal chess moves."
+      ]
+    }
+  ],
+  "warnings": [
+    "VERIFIED: defender king region touches 9 boundary squares before analysis; no finite-window closure claim is justified.",
+    "VERIFIED: candidate material-check is rejected as semilegal: Candidate -3,0>0,0 captures a king; this prototype does not model royal-capture moves as legal chess moves."
+  ],
+  "unknowns": [
+    "Finite analysis windows can miss infinite-board escape resources.",
+    "Candidate validation is semilegal and does not include full check legality.",
+    "Engine strength versus humans, HydroChess, or other engines is unmeasured."
+  ]
+}

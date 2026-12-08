@@ -1,0 +1,5 @@
+# Frozen, SHA-256-pinned artifacts (authority/ice031c-authority-manifest.json).
+# No line-ending conversion: a CRLF checkout would change their bytes, fail the
+# embedded corpus pin at load, and fail tests/frozen_authority_manifest.rs.
+authority/**    -text
+src/fixtures/** -text

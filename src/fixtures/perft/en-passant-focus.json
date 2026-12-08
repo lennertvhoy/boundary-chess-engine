@@ -1,0 +1,36 @@
+{
+  "name": "En passant focus perft",
+  "category": "perft-en-passant",
+  "sideToAnalyze": "white",
+  "compatMode": "finiteStandard",
+  "castlingRights": {
+    "whiteKingside": false,
+    "whiteQueenside": false,
+    "blackKingside": false,
+    "blackQueenside": false
+  },
+  "enPassantTarget": [4, 6],
+  "analysisWindow": { "center": [5, 5], "radius": 4 },
+  "position": {
+    "pieces": [
+      { "piece": "K", "at": [5, 1] },
+      { "piece": "P", "at": [5, 5] },
+      { "piece": "k", "at": [5, 8] },
+      { "piece": "p", "at": [4, 5] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "ep-capture",
+      "from": [5, 5],
+      "to": [4, 6],
+      "note": "En-passant capture must be legal and remove the black pawn on d5."
+    }
+  ],
+  "expected": {
+    "qualitative": "Depth 1 verified count = 7 (5 king steps + e5-e6 + e5xd6 en passant).",
+    "perftDepth": 1,
+    "perftNodes": 7
+  },
+  "notes": "Finite-standard-board fixture focused on en-passant capture legality."
+}

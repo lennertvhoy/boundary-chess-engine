@@ -1,0 +1,40 @@
+{
+  "name": "Ray-blocking surprise: pawn step opens a file",
+  "category": "geometry-ray-sanity",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [0, 0], "radius": 5 },
+  "position": {
+    "pieces": [
+      { "piece": "k", "at": [0, 0] },
+      { "piece": "K", "at": [7, 7] },
+      { "piece": "R", "at": [0, -5] },
+      { "piece": "P", "at": [0, -2] },
+      { "piece": "Q", "at": [-5, 2] },
+      { "piece": "B", "at": [3, 3] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "unblock-file",
+      "from": [0, -2],
+      "to": [0, -1],
+      "note": "Pawn step is small materially, but it opens the rook file into the king zone."
+    },
+    {
+      "id": "blocked-rook-lift",
+      "from": [0, -5],
+      "to": [0, -3],
+      "note": "Rook lift still sits behind the pawn and should not fake a line."
+    },
+    {
+      "id": "queen-side-net",
+      "from": [-5, 2],
+      "to": [-1, 2],
+      "note": "A queen fence that competes with the blocker reveal."
+    }
+  ],
+  "expected": {
+    "qualitative": "The visual rays should make the blocking pawn and revealed file obvious."
+  },
+  "notes": "Required new fixture type: ray-blocking surprise."
+}

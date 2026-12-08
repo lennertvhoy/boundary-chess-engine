@@ -1,0 +1,7 @@
+{
+  "algorithm": "sha256",
+  "corpus_id": "ice031c_holdout_corpus_v1",
+  "corpus_sha256": "bff14cb5d7c8244bb9559b56269969de0727a16b7862c3696325186cc963c16e",
+  "pinned_by": "ICE-031C authority freeze (2026-10-09); see authority/ice031c-authority-manifest.json and docs/28-ice031c-authority-freeze.md",
+  "enforcement": "crates/infinite-chess-core embeds both this pin and the corpus via include_str! and recomputes SHA-256 over the embedded corpus bytes at load time; any drift between corpus content and this pinned hash fails closed before any target, domain, or metric is produced."
+}

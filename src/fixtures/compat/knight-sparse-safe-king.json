@@ -1,0 +1,25 @@
+{
+  "name": "Compat: knight sparse, safe king",
+  "category": "hydrochess-compat",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [0, 0], "radius": 6 },
+  "position": {
+    "pieces": [
+      { "piece": "K", "at": [7, 7] },
+      { "piece": "k", "at": [2, 2] },
+      { "piece": "N", "at": [-2, 1] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "knight-jump-closer",
+      "from": [-2, 1],
+      "to": [0, 2],
+      "note": "Knight jumps closer without checking the black king."
+    }
+  ],
+  "expected": {
+    "qualitative": "Engines should select a legal knight or king move; exact move may differ."
+  },
+  "notes": "Sparse knight-only interaction; black king is safe."
+}

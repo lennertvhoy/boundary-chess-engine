@@ -1,0 +1,32 @@
+{
+  "name": "Search falsifier: boundary leak illusion flips with window",
+  "category": "search-falsifier",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [0, 0], "radius": 4 },
+  "position": {
+    "pieces": [
+      { "piece": "k", "at": [0, 0] },
+      { "piece": "K", "at": [10, 10] },
+      { "piece": "R", "at": [0, -5] },
+      { "piece": "B", "at": [-5, 0] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "close-local-south",
+      "from": [0, -5],
+      "to": [0, -3],
+      "note": "Closes the southern boundary leak in a small window."
+    },
+    {
+      "id": "prepare-wide-diagonal",
+      "from": [-5, 0],
+      "to": [-3, 2],
+      "note": "Develops the bishop toward a longer diagonal that matters more in larger windows."
+    }
+  ],
+  "expected": {
+    "qualitative": "The best move may change when the analysis window grows; stability and search should expose the illusion."
+  },
+  "notes": "Falsifier fixture: a boundary-leak containment gain that may disappear under a larger search window."
+}

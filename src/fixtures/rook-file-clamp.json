@@ -1,0 +1,40 @@
+{
+  "name": "Rook file clamp against a fleeing king",
+  "category": "king-containment",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [0, 0], "radius": 5 },
+  "position": {
+    "pieces": [
+      { "piece": "k", "at": [0, 0] },
+      { "piece": "K", "at": [6, 6] },
+      { "piece": "R", "at": [-5, 2] },
+      { "piece": "B", "at": [3, -3] },
+      { "piece": "Q", "at": [-2, -4] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "clamp-file",
+      "from": [-5, 2],
+      "to": [1, 2],
+      "note": "Rook creates a horizontal fence just above the king's second rank."
+    },
+    {
+      "id": "edge-chase",
+      "from": [-5, 2],
+      "to": [-5, 5],
+      "note": "Rook moves to a local edge but leaves the central cone intact."
+    },
+    {
+      "id": "queen-retreat",
+      "from": [-2, -4],
+      "to": [-4, -4],
+      "note": "Material-preserving retreat that should not improve topology."
+    }
+  ],
+  "expected": {
+    "qualitative": "The clamp should reduce king-reachable safe squares more than a retreat."
+  },
+  "notes": "Tests whether a rook move that builds an artificial rank-edge is recognized."
+}
+

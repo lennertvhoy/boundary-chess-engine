@@ -1,0 +1,13 @@
+[package]
+name = "infinite-chess-inspector"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+eframe.workspace = true
+egui.workspace = true
+infinite-chess-core = { path = "../infinite-chess-core" }
+serde_json.workspace = true

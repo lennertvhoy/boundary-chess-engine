@@ -1,0 +1,42 @@
+{
+  "name": "Example containment: queen closes north escape cone",
+  "category": "king-containment",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [0, 0], "radius": 4 },
+  "position": {
+    "pieces": [
+      { "piece": "k", "at": [0, 0] },
+      { "piece": "K", "at": [7, 7] },
+      { "piece": "Q", "at": [-3, 3] },
+      { "piece": "R", "at": [-3, 0] },
+      { "piece": "B", "at": [3, -3] },
+      { "piece": "N", "at": [-2, -2] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "close-north-gate",
+      "from": [-3, 3],
+      "to": [0, 3],
+      "note": "Queen shifts onto the central file and should reduce the king's northern escape graph."
+    },
+    {
+      "id": "material-check",
+      "from": [-3, 0],
+      "to": [0, 0],
+      "note": "Illegal-looking royal capture candidate included to prove the prototype rejects fake legality."
+    },
+    {
+      "id": "quiet-away",
+      "from": [-3, 3],
+      "to": [-4, 4],
+      "note": "Queen moves away from the cage; this should not outrank containment."
+    }
+  ],
+  "expected": {
+    "bestMoveId": "close-north-gate",
+    "qualitative": "A real cage move should outrank a queen drift and an invalid king-capture candidate."
+  },
+  "notes": "Fixture exercises the CLI example path and semilegal candidate labeling."
+}
+

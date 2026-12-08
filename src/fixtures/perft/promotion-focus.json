@@ -1,0 +1,34 @@
+{
+  "name": "Promotion focus perft",
+  "category": "perft-promotion",
+  "sideToAnalyze": "white",
+  "compatMode": "finiteStandard",
+  "castlingRights": {
+    "whiteKingside": false,
+    "whiteQueenside": false,
+    "blackKingside": false,
+    "blackQueenside": false
+  },
+  "analysisWindow": { "center": [5, 5], "radius": 4 },
+  "position": {
+    "pieces": [
+      { "piece": "K", "at": [5, 1] },
+      { "piece": "P", "at": [5, 7] },
+      { "piece": "k", "at": [4, 8] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "promote-queen",
+      "from": [5, 7],
+      "to": [5, 8],
+      "note": "Pawn promotes to queen; all four promotion choices must be generated."
+    }
+  ],
+  "expected": {
+    "qualitative": "Depth 1 verified count = 9 (5 king steps + 4 promotion choices from e7-e8).",
+    "perftDepth": 1,
+    "perftNodes": 9
+  },
+  "notes": "Finite-standard-board fixture focused on promotion choices."
+}

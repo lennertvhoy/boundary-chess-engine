@@ -1,0 +1,40 @@
+{
+  "name": "Ray blocking sanity",
+  "category": "geometry-ray-sanity",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [0, 0], "radius": 4 },
+  "position": {
+    "pieces": [
+      { "piece": "k", "at": [0, 0] },
+      { "piece": "K", "at": [6, 6] },
+      { "piece": "R", "at": [-4, 0] },
+      { "piece": "P", "at": [-2, 0] },
+      { "piece": "B", "at": [3, 3] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "unblock-rook",
+      "from": [-2, 0],
+      "to": [-2, 1],
+      "note": "Moving the pawn opens the rook ray toward the king and should change safety."
+    },
+    {
+      "id": "blocked-rook-shuffle",
+      "from": [-4, 0],
+      "to": [-3, 0],
+      "note": "Rook remains blocked by the pawn and should not fake an attack ray."
+    },
+    {
+      "id": "bishop-diagonal",
+      "from": [3, 3],
+      "to": [2, 2],
+      "note": "Bishop line pressure sanity check."
+    }
+  ],
+  "expected": {
+    "qualitative": "Occupied-square blocking must affect attacked-square and safe-region counts."
+  },
+  "notes": "Geometry fixture for slider obstruction."
+}
+

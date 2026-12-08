@@ -1,0 +1,32 @@
+{
+  "name": "Search falsifier: a sacrifice that may be justified",
+  "category": "search-falsifier",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [0, 0], "radius": 5 },
+  "position": {
+    "pieces": [
+      { "piece": "k", "at": [0, 0] },
+      { "piece": "K", "at": [10, 10] },
+      { "piece": "R", "at": [0, 3] },
+      { "piece": "Q", "at": [-4, 0] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "rook-sac-check",
+      "from": [0, 3],
+      "to": [0, 1],
+      "note": "Rook gives check next to the king and is lost, but it may open a follow-up attack."
+    },
+    {
+      "id": "queen-file-cage",
+      "from": [-4, 0],
+      "to": [-1, 0],
+      "note": "Queen slides onto the king's file from a safer distance."
+    }
+  ],
+  "expected": {
+    "qualitative": "The rook sacrifice loses material one-ply; search must decide whether the follow-up justifies it."
+  },
+  "notes": "Falsifier fixture: tests whether search can find a justified sacrifice rather than blindly following one-ply material."
+}

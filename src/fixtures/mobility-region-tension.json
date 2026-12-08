@@ -1,0 +1,46 @@
+{
+  "name": "Mobility-region tension",
+  "category": "baseline-disagreement",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [0, 0], "radius": 5 },
+  "position": {
+    "pieces": [
+      { "piece": "k", "at": [0, 0] },
+      { "piece": "K", "at": [8, -8] },
+      { "piece": "Q", "at": [-5, 0] },
+      { "piece": "R", "at": [2, 5] },
+      { "piece": "B", "at": [-3, -3] },
+      { "piece": "N", "at": [-2, 1] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "mobility-worse-region-better",
+      "from": [-5, 0],
+      "to": [-5, 2],
+      "note": "Queen lift increases immediate escape ports while shrinking the connected king region."
+    },
+    {
+      "id": "reduce-local-ports",
+      "from": [-2, 1],
+      "to": [0, 2],
+      "note": "Knight move targets immediate ports and may improve local mobility while leaving a larger region."
+    },
+    {
+      "id": "shrink-distant-region",
+      "from": [-5, 0],
+      "to": [0, 5],
+      "note": "Queen shifts to shrink a farther safe region even if immediate mobility does not improve."
+    },
+    {
+      "id": "rook-wide-fence",
+      "from": [2, 5],
+      "to": [-2, 5],
+      "note": "Rook fence tests disagreement between local mobility and connected-region size."
+    }
+  ],
+  "expected": {
+    "qualitative": "At least one candidate should create tension between local mobility and king-region metrics."
+  },
+  "notes": "Required new fixture type: local mobility improves while king-region worsens, or vice versa."
+}

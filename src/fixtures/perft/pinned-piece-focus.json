@@ -1,0 +1,35 @@
+{
+  "name": "Pinned piece / king safety perft",
+  "category": "perft-pinned",
+  "sideToAnalyze": "white",
+  "compatMode": "finiteStandard",
+  "castlingRights": {
+    "whiteKingside": false,
+    "whiteQueenside": false,
+    "blackKingside": false,
+    "blackQueenside": false
+  },
+  "analysisWindow": { "center": [5, 5], "radius": 4 },
+  "position": {
+    "pieces": [
+      { "piece": "K", "at": [4, 1] },
+      { "piece": "Q", "at": [4, 2] },
+      { "piece": "k", "at": [5, 8] },
+      { "piece": "r", "at": [4, 8] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "pin-line-capture",
+      "from": [4, 2],
+      "to": [4, 8],
+      "note": "Pinned queen can still capture the checking rook along the pin line."
+    }
+  ],
+  "expected": {
+    "qualitative": "Depth 1 verified count = 10 (4 king escapes + 5 queen blocks + 1 queen capture on d8). The queen may not leave the pin line.",
+    "perftDepth": 1,
+    "perftNodes": 10
+  },
+  "notes": "Finite-standard-board fixture focused on pins and king-safety filtering."
+}

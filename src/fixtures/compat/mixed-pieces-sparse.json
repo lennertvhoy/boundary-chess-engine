@@ -1,0 +1,29 @@
+{
+  "name": "Compat: mixed standard pieces sparse",
+  "category": "hydrochess-compat",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [0, 0], "radius": 6 },
+  "position": {
+    "pieces": [
+      { "piece": "K", "at": [5, 5] },
+      { "piece": "k", "at": [0, 0] },
+      { "piece": "Q", "at": [-3, 2] },
+      { "piece": "R", "at": [-3, -1] },
+      { "piece": "B", "at": [2, -3] },
+      { "piece": "N", "at": [-2, -2] },
+      { "piece": "P", "at": [1, 3] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "queen-step-closer",
+      "from": [-3, 2],
+      "to": [-2, 2],
+      "note": "Queen steps closer to the black king without giving check."
+    }
+  ],
+  "expected": {
+    "qualitative": "Engines should select a legal non-royal-capture move; exact move may differ."
+  },
+  "notes": "Standard-piece sparse position with no immediate checks or king captures."
+}

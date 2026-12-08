@@ -1,0 +1,37 @@
+{
+  "name": "Search falsifier: knight cage loses the knight",
+  "category": "search-falsifier",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [0, 0], "radius": 4 },
+  "position": {
+    "pieces": [
+      { "piece": "k", "at": [0, 0] },
+      { "piece": "K", "at": [10, 10] },
+      { "piece": "N", "at": [2, 1] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "check-cage-loses-knight",
+      "from": [2, 1],
+      "to": [1, 1],
+      "note": "Knight steps next to the black king and reduces its safe region, but the king can capture it next ply."
+    },
+    {
+      "id": "quiet-reposition",
+      "from": [2, 1],
+      "to": [3, 3],
+      "note": "Quiet knight retreat that keeps the piece safe."
+    },
+    {
+      "id": "distant-jump",
+      "from": [2, 1],
+      "to": [4, 2],
+      "note": "Another non-contact jump."
+    }
+  ],
+  "expected": {
+    "qualitative": "One-ply topology may like the cage, but a 2-ply search should avoid losing the knight."
+  },
+  "notes": "Falsifier fixture: a cage move that is tactically safe one-ply (medium risk) but loses material after the king reply."
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Check: rook gives check, reply can king-move, block, or capture",
+  "category": "perft-check-block-capture",
+  "sideToAnalyze": "white",
+  "compatMode": "finiteStandard",
+  "castlingRights": {
+    "whiteKingside": false,
+    "whiteQueenside": false,
+    "blackKingside": false,
+    "blackQueenside": false
+  },
+  "analysisWindow": { "center": [5, 5], "radius": 4 },
+  "position": {
+    "pieces": [
+      { "piece": "K", "at": [5, 1] },
+      { "piece": "Q", "at": [4, 4] },
+      { "piece": "r", "at": [5, 5] },
+      { "piece": "k", "at": [8, 8] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "queen-capture-checker",
+      "from": [4, 4],
+      "to": [5, 5],
+      "note": "Queen captures the checking rook."
+    }
+  ],
+  "expected": {
+    "qualitative": "Depth 1 verified count = 7 (4 king escapes + 2 queen blocks on the e-file + 1 queen capture on e5).",
+    "perftDepth": 1,
+    "perftNodes": 7
+  },
+  "notes": "Finite-standard-board smoke fixture: rook check can be answered by king move, block, or capture."
+}

@@ -1,0 +1,39 @@
+{
+  "name": "Open boundary illusion",
+  "category": "infinite-escape",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [0, 0], "radius": 6 },
+  "position": {
+    "pieces": [
+      { "piece": "k", "at": [0, 0] },
+      { "piece": "K", "at": [9, 9] },
+      { "piece": "Q", "at": [-6, 0] },
+      { "piece": "R", "at": [0, -6] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "local-check",
+      "from": [-6, 0],
+      "to": [-1, 0],
+      "note": "A check-like local compression that still leaves many boundary exits."
+    },
+    {
+      "id": "distant-wall",
+      "from": [0, -6],
+      "to": [0, 3],
+      "note": "Adds a wall but cannot close the open diagonal escape field alone."
+    },
+    {
+      "id": "queen-away",
+      "from": [-6, 0],
+      "to": [-6, 3],
+      "note": "Control move that should not claim real containment."
+    }
+  ],
+  "expected": {
+    "qualitative": "Even the best move should still report boundary leaks; no closure claim is justified."
+  },
+  "notes": "Prevents a local safe-square reduction from being mistaken for mate progress."
+}
+

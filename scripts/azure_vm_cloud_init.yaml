@@ -1,0 +1,12 @@
+#cloud-config
+package_update: true
+packages:
+  - build-essential
+  - curl
+  - git
+  - jq
+  - rsync
+  - htop
+runcmd:
+  - su - azureuser -c "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain stable"
+  - echo "Cloud-init finished" > /var/lib/cloud-init-finished

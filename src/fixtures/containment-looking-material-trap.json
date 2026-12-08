@@ -1,0 +1,40 @@
+{
+  "name": "Containment-looking material trap: adjacent queen bait",
+  "category": "false-positive-trap",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [0, 0], "radius": 5 },
+  "position": {
+    "pieces": [
+      { "piece": "k", "at": [0, 0] },
+      { "piece": "K", "at": [8, 8] },
+      { "piece": "Q", "at": [-4, 1] },
+      { "piece": "R", "at": [3, 5] },
+      { "piece": "B", "at": [-3, -3] },
+      { "piece": "n", "at": [2, 2] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "hang-queen-gate",
+      "from": [-4, 1],
+      "to": [1, 1],
+      "note": "Looks like a cage square, but it leaves a queen adjacent to the king with inadequate tactical validation."
+    },
+    {
+      "id": "rook-safe-wall",
+      "from": [3, 5],
+      "to": [0, 5],
+      "note": "A less forcing wall that keeps the rook out of immediate king contact."
+    },
+    {
+      "id": "bishop-support-net",
+      "from": [-3, -3],
+      "to": [-1, -1],
+      "note": "A support move that may help topology but is still only semilegal in this prototype."
+    }
+  ],
+  "expected": {
+    "qualitative": "The trace should make the tactical unknown visible; topology alone must not be sold as a good chess move."
+  },
+  "notes": "Required new fixture type: containment-looking trap that likely loses material badly under fuller tactics."
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Component split through a central wall",
+  "category": "king-containment",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [0, 0], "radius": 5 },
+  "position": {
+    "pieces": [
+      { "piece": "k", "at": [0, 0] },
+      { "piece": "K", "at": [8, 8] },
+      { "piece": "Q", "at": [-5, 0] },
+      { "piece": "R", "at": [2, -5] },
+      { "piece": "R", "at": [-2, 5] },
+      { "piece": "B", "at": [4, 4] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "central-wall",
+      "from": [-5, 0],
+      "to": [0, 2],
+      "note": "Queen creates a central wall crossing existing rook pressure."
+    },
+    {
+      "id": "lower-rook-wall",
+      "from": [2, -5],
+      "to": [2, -1],
+      "note": "Rook builds a lower barrier."
+    },
+    {
+      "id": "upper-rook-wall",
+      "from": [-2, 5],
+      "to": [-2, 1],
+      "note": "Rook builds an upper barrier."
+    }
+  ],
+  "expected": {
+    "qualitative": "At least one candidate should change reachable component structure."
+  },
+  "notes": "Exercises connected-component accounting beyond raw safe-square counts."
+}
+

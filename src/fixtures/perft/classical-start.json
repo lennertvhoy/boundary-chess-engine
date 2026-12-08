@@ -1,0 +1,24 @@
+{
+  "name": "Classical start perft",
+  "category": "perft-classical",
+  "sideToAnalyze": "white",
+  "compatMode": "finiteStandard",
+  "analysisWindow": { "center": [5, 5], "radius": 4 },
+  "position": {
+    "compact": "R1,1|N2,1|B3,1|Q4,1|K5,1|B6,1|N7,1|R8,1|P1,2|P2,2|P3,2|P4,2|P5,2|P6,2|P7,2|P8,2|r1,8|n2,8|b3,8|q4,8|k5,8|b6,8|n7,8|r8,8|p1,7|p2,7|p3,7|p4,7|p5,7|p6,7|p7,7|p8,7"
+  },
+  "candidateMoves": [
+    {
+      "id": "e2-e4",
+      "from": [5, 2],
+      "to": [5, 4],
+      "note": "Example opening move; perft counts all legal moves."
+    }
+  ],
+  "expected": {
+    "qualitative": "Standard Classical initial position. Verified perft counts: depth 1 = 20, depth 2 = 400, depth 3 = 8902, depth 4 = 197281.",
+    "perftDepth": 3,
+    "perftNodes": 8902
+  },
+  "notes": "Finite-standard-board compatibility fixture for full legal move / perft validation (ICE-021)."
+}

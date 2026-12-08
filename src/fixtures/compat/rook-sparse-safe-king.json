@@ -1,0 +1,25 @@
+{
+  "name": "Compat: rook sparse, safe king",
+  "category": "hydrochess-compat",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [0, 0], "radius": 6 },
+  "position": {
+    "pieces": [
+      { "piece": "K", "at": [7, 7] },
+      { "piece": "k", "at": [2, 2] },
+      { "piece": "R", "at": [-4, 0] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "rook-slide-east",
+      "from": [-4, 0],
+      "to": [4, 0],
+      "note": "Rook slides closer on the open rank without checking the black king."
+    }
+  ],
+  "expected": {
+    "qualitative": "Engines should select a legal rook move or king move; exact move may differ."
+  },
+  "notes": "Sparse rook-only interaction; black king is not in check and not capturable."
+}

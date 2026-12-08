@@ -1,0 +1,14 @@
+# Copy this file to terraform.tfvars and fill in the real values.
+# terraform.tfvars is git-ignored and must never be committed.
+
+azure_subscription_id = "00000000-0000-0000-0000-000000000000"
+azure_tenant_id       = "00000000-0000-0000-0000-000000000000"
+
+# Optional: service principal authentication.
+# You can also set ARM_CLIENT_ID and ARM_CLIENT_SECRET environment variables.
+# azure_client_id     = "00000000-0000-0000-0000-000000000000"
+# azure_client_secret = "<REPLACE_WITH_CLIENT_SECRET>"
+
+# location              = "westeurope"
+# resource_group_name   = "rg-infinitechess-research-westeurope"
+# environment           = "lab"

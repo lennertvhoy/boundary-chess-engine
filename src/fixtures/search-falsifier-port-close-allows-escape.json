@@ -1,0 +1,38 @@
+{
+  "name": "Search falsifier: closing one port lets the king run",
+  "category": "search-falsifier",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [0, 0], "radius": 5 },
+  "position": {
+    "pieces": [
+      { "piece": "k", "at": [0, 0] },
+      { "piece": "K", "at": [10, 10] },
+      { "piece": "R", "at": [0, 5] },
+      { "piece": "B", "at": [5, -5] }
+    ]
+  },
+  "candidateMoves": [
+    {
+      "id": "close-north-port",
+      "from": [0, 5],
+      "to": [0, 3],
+      "note": "Rook clamps the northern escape cone; one-ply topology may reward the port reduction."
+    },
+    {
+      "id": "diagonal-wall",
+      "from": [5, -5],
+      "to": [3, -3],
+      "note": "Bishop steps closer on the south-east diagonal."
+    },
+    {
+      "id": "soft-rank-pressure",
+      "from": [0, 5],
+      "to": [0, 4],
+      "note": "Rook keeps distance while still limiting the file."
+    }
+  ],
+  "expected": {
+    "qualitative": "The rook port-clamp looks good one-ply, but the king can simply move east and expand its region after the reply."
+  },
+  "notes": "Falsifier fixture: a one-ply containment gain is erased by a simple king escape in the reply."
+}

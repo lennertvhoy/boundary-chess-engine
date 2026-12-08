@@ -1,0 +1,28 @@
+{
+  "name": "Classical start sparse smoke",
+  "category": "geometry-ray-sanity",
+  "sideToAnalyze": "white",
+  "analysisWindow": { "center": [5, 8], "radius": 4 },
+  "position": {
+    "compact": "P1,2+|P2,2+|P3,2+|P4,2+|P5,2+|P6,2+|P7,2+|P8,2+|p1,7+|p2,7+|p3,7+|p4,7+|p5,7+|p6,7+|p7,7+|p8,7+|R1,1+|R8,1+|r1,8+|r8,8+|N2,1|N7,1|n2,8|n7,8|B3,1|B6,1|b3,8|b6,8|Q4,1|q4,8|K5,1+|k5,8+"
+  },
+  "candidateMoves": [
+    {
+      "id": "queen-long-check-probe",
+      "from": [4, 1],
+      "to": [5, 2],
+      "note": "Semilegal parser smoke: queen moves in a position loaded from compact notation."
+    },
+    {
+      "id": "knight-development",
+      "from": [7, 1],
+      "to": [6, 3],
+      "note": "Classical knight candidate smoke."
+    }
+  ],
+  "expected": {
+    "qualitative": "This is not a legal opening benchmark; it proves compact position loading and analysis do not crash."
+  },
+  "notes": "Imported official Classical position string used as parser smoke coverage."
+}
+

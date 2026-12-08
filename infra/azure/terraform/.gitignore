@@ -1,0 +1,19 @@
+# Terraform local state and lock files
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+
+# Variable values that may contain secrets
+terraform.tfvars
+*.auto.tfvars
+
+# Crash logs and plan artifacts
+crash.*.log
+*.tfplan
+
+# Credentials and keys
+*.pem
+*.pub
+*.pfx
+*.cer

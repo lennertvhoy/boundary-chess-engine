@@ -1,0 +1,142 @@
+{
+  "corpus_id": "ice031c_holdout_corpus_v1",
+  "version": 1,
+  "protocol_id": "ice031b_trusted_target_v1",
+  "provenance": "ICE-031C frozen holdout corpus. Base positions and per-base transform lists are authored in this data artifact and pinned by SHA-256 in authority/ice031c-corpus-pin.json; the implementation loads this file via include_str! and fails closed if the embedded bytes do not match the pinned hash. No fixture candidate labels, community data, or external engine output are used.",
+  "ownership_boundary": "Independently owned means: the corpus is a frozen data artifact that cannot drift with implementation edits, and its freeze was adversarially reviewed independently of the implementing author. It remains repository-resident; no external third-party corpus authority is claimed.",
+  "strata_rules": "The identity transform of each base is ConfirmatorySynthetic with the base expectation. Every non-identity transform is an InvarianceNegativeControl with expectation NegativeControl and is excluded from the primary metric population. Explicit protocol_negative_cases are ProtocolNegativeControl with expectation UnknownProtocolProbe and must fail closed as UNKNOWN.",
+  "excluded_exploratory_stratum": "The four src/fixtures/horizon-*.json fixtures (horizon-bounded-tail-capture, horizon-deep-capture, horizon-line-intersection, horizon-off-ray-check) remain ICE-031A exploratory material, are never loaded by this corpus, and are hash-frozen separately in the ICE-031C authority manifest as excluded exploratory stratum.",
+  "transform_vocabulary": {
+    "identity": "pieces and window center unchanged",
+    "translation": "all pieces and the base window center shifted by (dx, dy); the bounded window is translation-covariant",
+    "reflection_x": "x negated for all pieces and the base window center",
+    "reflection_y": "y negated for all pieces and the base window center",
+    "color_swap": "piece colors and side to move swapped; geometry unchanged"
+  },
+  "bases": [
+    {
+      "base_id": "neutral-material-tie",
+      "expectation": "neutral_control",
+      "design_note": "Two bare kings. Material cannot change within any bounded horizon, so the exact target score vector is constant: every legal root move ties. This control pins the fail-closed 'rank correlation unavailable for constant target scores' path.",
+      "side_to_move": "white",
+      "window_center": { "x": 0, "y": 0 },
+      "pieces": [
+        { "type": "king", "color": "black", "x": 0, "y": 0 },
+        { "type": "king", "color": "white", "x": 3, "y": 2 }
+      ],
+      "transforms": [
+        "identity",
+        { "translation": [17, -13] },
+        { "translation": [-29, 19] },
+        "reflection_x",
+        "reflection_y",
+        "color_swap"
+      ]
+    },
+    {
+      "base_id": "harmful-topology-tactical-trap",
+      "expectation": "harmful_topology_hypothesis",
+      "design_note": "Carried over unchanged from the ICE-031B candidate corpus. The hypothesis label records a design intent (containment-flavored evaluation may prefer a materially worse move here); it is not target authority and no efficacy claim is derived from it.",
+      "side_to_move": "white",
+      "window_center": { "x": 0, "y": 0 },
+      "pieces": [
+        { "type": "king", "color": "black", "x": 0, "y": 0 },
+        { "type": "king", "color": "white", "x": 4, "y": 4 },
+        { "type": "rook", "color": "white", "x": 3, "y": 0 },
+        { "type": "bishop", "color": "black", "x": -3, "y": -3 }
+      ],
+      "transforms": [
+        "identity",
+        { "translation": [17, -13] },
+        { "translation": [-29, 19] },
+        "reflection_x",
+        "reflection_y",
+        "color_swap"
+      ]
+    },
+    {
+      "base_id": "clean-material-capture",
+      "expectation": "material_decisive_control",
+      "design_note": "White knight (3,1) captures the undefended black rook on (2,3); neither king can recapture within the horizon. The exact target score vector is non-constant, so recall@k and rank correlation become available for this case without relabeling anything as efficacy evidence. The white king on (3,2) is not in check at the root: the rook on (2,3) shares neither rank nor file with it.",
+      "side_to_move": "white",
+      "window_center": { "x": 0, "y": 0 },
+      "pieces": [
+        { "type": "king", "color": "black", "x": 0, "y": 0 },
+        { "type": "king", "color": "white", "x": 3, "y": 2 },
+        { "type": "knight", "color": "white", "x": 3, "y": 1 },
+        { "type": "rook", "color": "black", "x": 2, "y": 3 }
+      ],
+      "transforms": [
+        "identity",
+        { "translation": [17, -13] },
+        { "translation": [-29, 19] },
+        "reflection_x",
+        "reflection_y",
+        "color_swap"
+      ]
+    },
+    {
+      "base_id": "clean-material-capture-black",
+      "expectation": "material_decisive_control",
+      "design_note": "Color-mirrored sibling of clean-material-capture with Black to move and Black as the capturing beneficiary. Exercises the reference target path from the Black side without relying on the color_swap transform, keeping a non-mirrored confirmatory case in the corpus.",
+      "side_to_move": "black",
+      "window_center": { "x": 0, "y": 0 },
+      "pieces": [
+        { "type": "king", "color": "white", "x": 0, "y": 0 },
+        { "type": "king", "color": "black", "x": 3, "y": 2 },
+        { "type": "knight", "color": "black", "x": 3, "y": 1 },
+        { "type": "rook", "color": "white", "x": 2, "y": 3 }
+      ],
+      "transforms": [
+        "identity",
+        { "translation": [17, -13] },
+        { "translation": [-29, 19] },
+        "reflection_x",
+        "reflection_y",
+        "color_swap"
+      ]
+    },
+    {
+      "base_id": "pawn-capture-tactic",
+      "expectation": "material_decisive_control",
+      "design_note": "Window center (0,2), radius 4 at the default protocol configuration. White pawn (0,4) can capture the undefended black pawn (1,5); if White declines, Black replies PxP and the material balance flips the other way, so the exact target vector is non-constant on every line. All pawn ranks are chosen so every reachable position inside the bounded horizon stays inside the non-promotion band (white pawns below rank 7, black pawns above rank 2) under the identity, translation [3,1], translation [-2,-1], reflection_x, and color_swap transforms. reflection_y and deep down-translations are deliberately excluded for this base because they place the black pawn in the promotion-sensitive half-plane, which the frozen protocol correctly rejects; that protocol interaction is documented here instead of silently generating UNKNOWN transformed cases.",
+      "side_to_move": "white",
+      "window_center": { "x": 0, "y": 2 },
+      "pieces": [
+        { "type": "king", "color": "white", "x": -3, "y": -1 },
+        { "type": "pawn", "color": "white", "x": 0, "y": 4 },
+        { "type": "pawn", "color": "black", "x": 1, "y": 5 },
+        { "type": "king", "color": "black", "x": 4, "y": 6 }
+      ],
+      "transforms": [
+        "identity",
+        { "translation": [3, 1] },
+        { "translation": [-2, -1] },
+        "reflection_x",
+        "color_swap"
+      ]
+    }
+  ],
+  "protocol_negative_cases": [
+    {
+      "case_id": "protocol-negative-missing-king",
+      "design_note": "No black king: validate_reference_position must fail closed with invalid_king_count and the target must stay UNKNOWN with an incomplete table and no tied-best set.",
+      "side_to_move": "white",
+      "window_center": { "x": 0, "y": 0 },
+      "pieces": [
+        { "type": "king", "color": "white", "x": 2, "y": 2 }
+      ]
+    },
+    {
+      "case_id": "protocol-negative-promotion-boundary",
+      "design_note": "White pawn on rank 7 sits on the promotion boundary that the frozen reference protocol explicitly does not support; the target must fail closed as UNKNOWN with unsupported_promotion_rule.",
+      "side_to_move": "white",
+      "window_center": { "x": 0, "y": 0 },
+      "pieces": [
+        { "type": "king", "color": "black", "x": 0, "y": 0 },
+        { "type": "king", "color": "white", "x": 4, "y": 4 },
+        { "type": "pawn", "color": "white", "x": 0, "y": 7 }
+      ]
+    }
+  ]
+}

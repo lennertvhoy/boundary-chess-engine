@@ -1,0 +1,69 @@
+{
+  "manifest_id": "ice031c_authority_manifest_v1",
+  "frozen_on": "2026-10-09",
+  "slice": "ICE-031C independent authority freeze and expanded de-biased holdout",
+  "protocol": {
+    "protocol_id": "ice031b_trusted_target_v1",
+    "corpus_id": "ice031c_holdout_corpus_v1",
+    "frozen_envelope": {
+      "depth": 2,
+      "window_radius": 4,
+      "move_cap": 200,
+      "work_budget_units": 20000,
+      "quiescence_enabled": true,
+      "quiescence_depth": 1,
+      "main_move_ordering": false,
+      "transposition_table": false,
+      "symbolic_events": false
+    },
+    "envelope_note": "The trapped-king terminal bonus is part of the declared scoring function; at depth >= 3 material swings can outrank it, which is recorded as protocol semantics (known limits), not inexactness. The frozen envelope above is the validated configuration."
+  },
+  "corpus": {
+    "spec": "authority/ice031c-holdout-corpus-v1.json",
+    "spec_sha256": "bff14cb5d7c8244bb9559b56269969de0727a16b7862c3696325186cc963c16e",
+    "pin": "authority/ice031c-corpus-pin.json",
+    "pin_sha256": "1072417662573f6a45c1e72deb5338a1ef0184078e730e6e45fa0c2724463424",
+    "pin_enforcement": "include_str! embedded in infinite-chess-core; SHA-256 recomputed at load; fail-closed on drift",
+    "ownership_boundary": "frozen repository-resident data artifact adversarially reviewed independently of the implementing author; no external third-party corpus authority claimed",
+    "case_counts": {
+      "total": 31,
+      "confirmatory_synthetic_identity": 5,
+      "invariance_negative_transformed": 24,
+      "protocol_negative": 2
+    }
+  },
+  "implementation": {
+    "crates/infinite-chess-core/src/trusted_target.rs": "ab29bd8a6e522a9ee1159eca0b6cad9d0d477acf1e0d7289223b8a7c8ecd838b",
+    "crates/infinite-chess-core/src/holdout_corpus.rs": "59896fdb212424f4171dfd997256481ac518b62b72b37118ea111ade5cad622f",
+    "crates/infinite-chess-core/src/lib.rs": "c8c75ab7a8f0c0840473d172d74c5ef53e14f838fa20ce5e138513443079f008",
+    "crates/infinite-chess-cli/src/main.rs": "297788473c36039c38c91b6b9beccbe51a22f3a5ad22e2de64c22943d438dff4",
+    "crates/infinite-chess-cli/tests/cli_smoke.rs": "26a8db1c850d7149bbcc7fc43661cb0bf662352aa5ca12a6842133486f075977",
+    "crates/infinite-chess-core/Cargo.toml": "439110d3631e841b86e709b5b7857c4b923006d72c16c74fdaddaace80e52b48",
+    "Cargo.lock": "15e65a48175ebdc995ad61b6b7d1f223471dcd63082fcbae56a28f4883bb9064"
+  },
+  "excluded_exploratory_stratum": {
+    "reason": "ICE-031A horizon fixtures carry exploratory symbolic-event expectations and are never loaded as target labels by the trusted-holdout path (verified: zero filesystem reads in the corpus/target code path)",
+    "src/fixtures/horizon-bounded-tail-capture.json": "5f71e3e64053e25262f004bfc83de2af79617ea4e55a5eb7d4f7d39b9284b047",
+    "src/fixtures/horizon-deep-capture.json": "d2605088b3bccab905d2043cccd72078484670013ff33c8e2f8ad8c3c8e74add",
+    "src/fixtures/horizon-line-intersection.json": "e3644bddbe280a28a8f158cee267030e224905fe003f34b5b45601ca53e985d6",
+    "src/fixtures/horizon-off-ray-check.json": "887e19f644134c7b9b64a888aeaa00b248d8fef754459389c1d0efb8828df251"
+  },
+  "review": {
+    "reviewer": "independent read-only adversarial review",
+    "verdict": "APPROVE-WITH-NOTES",
+    "method": "independent from-scratch reimplementation of the declared bounded protocol from the corpus JSON; 0/29 score-vector and tied-best mismatches; cap-stress metric-leakage probes; promotion-band reachability audit; determinism and hash verification",
+    "dispositions": "five findings recorded; findings 1 (this manifest) and 5 (duplicate-coordinate fail-closed guard) repaired pre-freeze; finding 2 pinned as an exact regression test; findings 3 and 4 documented as protocol semantics and known limits"
+  },
+  "frozen_report": {
+    "report": "authority/ice031c-frozen-report.json",
+    "report_sha256": "d9089d2d236b4cde719bf3e9e5ccaa96afb9fdb07a382cf5a9151720e162c8e0",
+    "determinism": "two independent CLI runs byte-identical; durable report equals the run payload (payload without trailing newline); payload bytes additionally proven unchanged across the two review-driven code fixes"
+  },
+  "outcome": {
+    "total_cases": 31,
+    "exact_targets": 29,
+    "unknown_targets": 2,
+    "aligned_domains": 29,
+    "claims_boundary": "bounded synthetic protocol observations only; no topology-efficacy, solve-rate, strength, mate, or full-board-optimality claim is authorized by this manifest"
+  }
+}
