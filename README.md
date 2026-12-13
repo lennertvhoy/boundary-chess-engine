@@ -2,8 +2,6 @@
 
 Rust-first research engine for **Infinite Chess**, focused on artificial boundaries, king escape topology, containment scoring, static escape certificates, and reproducible finite-window evaluation.
 
-[Open Engineering Workshop](https://lennertvhoy.github.io/) · [Field Note: Ideas & Open Problems](https://lennertvhoy.github.io/Lenny_Guides/ideas/ideas-and-open-problems/)
-
 ![BoundaryChessEngine desktop inspector showing connected safe regions, yellow-outlined boundary leaks, attack rays, and ranked candidate moves](docs/assets/inspector.png)
 
 ## Why this exists
