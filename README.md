@@ -2,6 +2,8 @@
 
 Rust-first research engine for **Infinite Chess**, focused on artificial boundaries, king escape topology, containment scoring, static escape certificates, and reproducible finite-window evaluation.
 
+[Open Engineering Workshop](https://lennertvhoy.github.io/) · [Field Note: Ideas & Open Problems](https://lennertvhoy.github.io/Lenny_Guides/ideas/ideas-and-open-problems/)
+
 ![BoundaryChessEngine desktop inspector showing connected safe regions, yellow-outlined boundary leaks, attack rays, and ranked candidate moves](docs/assets/inspector.png)
 
 ## Why this exists
@@ -119,6 +121,11 @@ npm ci
 npm test
 npm run typecheck
 ```
+
+## Field notes & workshop
+
+- **[Ideas & Open Problems](https://lennertvhoy.github.io/Lenny_Guides/ideas/ideas-and-open-problems/)** — architectural notes on open research problems, falsification targets, and finite-window containment in *Lenny Guides*.
+- **[Open Engineering Workshop](https://lennertvhoy.github.io/)** — interactive labs, benchmarks, and companion open-source repositories.
 
 ## License and attribution
 
