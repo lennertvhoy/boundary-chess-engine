@@ -1,5 +1,7 @@
 # BoundaryChessEngine
 
+> **Research Case Study & Archival Notice:** This repository is an archived Rust research lab built to test whether king-escape topology improves move selection in Infinite Chess. Its primary teaching takeaway (walked through in [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md)) is measurement discipline: how to run a falsifiable evaluation protocol with SHA-256-frozen fixtures (`ICE-031C`), explicit `UNKNOWN` refusals instead of fabricated fallback scores, and independent certificate verifiers, then publish honestly when the data comes back inconclusive. The 294 passing tests verify the methodology, protocol freeze, and certificate checker; they do not establish heuristic superiority.
+
 Rust-first research engine for **Infinite Chess**, focused on artificial boundaries, king escape topology, containment scoring, static escape certificates, and reproducible finite-window evaluation.
 
 ![BoundaryChessEngine desktop inspector showing connected safe regions, yellow-outlined boundary leaks, attack rays, and ranked candidate moves](docs/assets/inspector.png)
@@ -8,10 +10,10 @@ Rust-first research engine for **Infinite Chess**, focused on artificial boundar
 
 Infinite Chess removes natural board edges, so a lone defender king can flee indefinitely unless attacking pieces construct an artificial cage. Standard heuristics assume fixed board corners and edges; here, mating pressure is studied through the shape of the king's safe escape region inside a configurable analysis window.
 
-- **Escape topology over ad-hoc heuristics:** Scores candidate moves by whether they shrink the king's connected safe component, close immediate escape ports, seal finite-window boundary leaks, or split escape corridors — with an explanation trace for every score.
+- **Escape topology over ad-hoc heuristics:** Scores candidate moves by whether they shrink the king's connected safe component, close immediate escape ports, seal finite-window boundary leaks, or split escape corridors, with an explanation trace for every score.
 - **Proof objects alongside scores:** Emits tri-state static escape certificates (`finite component`, `infinite static ray escape`, or `unknown`) with typed witnesses checked by an independent verifier.
 - **Beyond-window tactics without pretending completeness:** Truncated slider rays are modeled as typed symbolic families whose critical events (captures, checks, line intersections, king contact) can be materialized and searched beyond the window.
-- **Measurement built to falsify itself:** An SHA-256-pinned holdout corpus (`authority/`) and a separate bounded reference target let CI verify that numbers cannot silently drift — and report `UNKNOWN` with an explicit blocker rather than fabricating fallback scores.
+- **Measurement built to falsify itself:** A SHA-256-pinned holdout corpus (`authority/`) and a separate bounded reference target let CI verify that numbers cannot silently drift, and report `UNKNOWN` with an explicit blocker rather than fabricating fallback scores.
 
 ## Quick start
 
@@ -75,18 +77,18 @@ flowchart LR
 
 ### Key documentation
 
-- [Five-Minute Walkthrough](docs/WALKTHROUGH.md) — end-to-end demo commands and expected output
-- [Research Reconstruction](docs/09-research-reconstruction.md) & [Selected Algorithm](docs/10-selected-algorithm.md) — escape topology thesis and scoring design
-- [Benchmark Design](docs/11-benchmark-design.md) & [Baseline Comparison](docs/12-baseline-comparison.md) — fixture design and baseline comparators
-- [Rust Engine Lab](docs/13-rust-engine-lab.md), [Visual Inspector](docs/14-visual-inspector.md), & [Trace Format](docs/15-trace-format.md) — workspace and trace schema details
-- [Legal Move Generation and Perft Validation](docs/25-legal-move-perft-validation.md) — `FiniteStandard` completeness verification
-- [Trusted Target Protocol (ICE-031B)](docs/27-ice031b-trusted-target-protocol.md) & [Authority Freeze (ICE-031C)](docs/28-ice031c-authority-freeze.md) — protocol semantics, manifest hashes, and known corpus limits
-- [HydroChess Prior-Art & Interface Notes](docs/21-hydrochess-prior-art-and-benchmark-plan.md) — planned comparison notes (not yet started)
+- [Five-Minute Walkthrough](docs/WALKTHROUGH.md): end-to-end demo commands and expected output.
+- [Research Reconstruction](docs/09-research-reconstruction.md) & [Selected Algorithm](docs/10-selected-algorithm.md): escape topology thesis and scoring design.
+- [Benchmark Design](docs/11-benchmark-design.md) & [Baseline Comparison](docs/12-baseline-comparison.md): fixture design and baseline comparators.
+- [Rust Engine Lab](docs/13-rust-engine-lab.md), [Visual Inspector](docs/14-visual-inspector.md), & [Trace Format](docs/15-trace-format.md): workspace and trace schema details.
+- [Legal Move Generation and Perft Validation](docs/25-legal-move-perft-validation.md): `FiniteStandard` completeness verification.
+- [Trusted Target Protocol (ICE-031B)](docs/27-ice031b-trusted-target-protocol.md) & [Authority Freeze (ICE-031C)](docs/28-ice031c-authority-freeze.md): protocol semantics, manifest hashes, and known corpus limits.
+- [HydroChess Prior-Art & Interface Notes](docs/21-hydrochess-prior-art-and-benchmark-plan.md): planned comparison notes (not executed).
 
 ## Status and limits
 
-**Verified today:**
-- **Rust workspace suite:** `294` tests passing (`259` core unit tests, `5` `frozen_authority_manifest` checks, `26` `cli_smoke` tests, and `4` `frozen_report` tests), formatting clean, and `clippy -D warnings` clean.
+**Verified snapshot:**
+- **Rust workspace suite:** `294` tests passing (`259` core unit tests, `5` `frozen_authority_manifest` checks, `26` `cli_smoke` tests, and `4` `frozen_report` tests), formatting clean, and `clippy -D warnings` clean. These verify the protocol, freeze, and certificate checker, not heuristic playing strength.
 - **Legality & certificates:** Window-bounded candidates are legality-classified (movement, obstruction, own-king exposure); `FiniteStandard` mode has complete legal move generation validated by perft; `escape-cert` runs an independent verifier on every emitted certificate.
 - **Frozen ICE-031C evaluation (`authority/ice031c-authority-manifest.json`):** CI enforces that all seven frozen data artifacts match their SHA-256 hashes and that `trusted-holdout --json` reproduces `authority/ice031c-frozen-report.json` byte for byte:
 
@@ -109,7 +111,7 @@ cargo run -q -p infinite-chess-cli -- trusted-holdout --json | head -c -1 | sha2
 ## Development and verification
 
 ```bash
-# Rust checks (canonical path — mirrors .github/workflows/ci.yml)
+# Rust checks (canonical path; mirrors .github/workflows/ci.yml)
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
@@ -119,11 +121,6 @@ npm ci
 npm test
 npm run typecheck
 ```
-
-## Field notes & workshop
-
-- **[Ideas & Open Problems](https://lennertvhoy.github.io/Lenny_Guides/ideas/ideas-and-open-problems/)** — architectural notes on open research problems, falsification targets, and finite-window containment in *Lenny Guides*.
-- **[Open Engineering Workshop](https://lennertvhoy.github.io/)** — interactive labs, benchmarks, and companion open-source repositories.
 
 ## License and attribution
 
