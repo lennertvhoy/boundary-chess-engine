@@ -1,5 +1,7 @@
 # BoundaryChessEngine in five minutes
 
+> **Archival notice:** This repository is archived and read-only. This walkthrough reproduces the frozen benchmark and certificate checks from the final snapshot; no further development is planned.
+
 What it is: a Rust research lab for Infinite Chess (chess on a board without edges). The idea under test: with no
 edges, mating pressure is about the shape of the king's escape region, so a move should score well when it shrinks
 or splits that region. The more useful half of the project is the measurement around that idea: an evaluation
@@ -13,10 +15,10 @@ What it is not: a playing engine. It does not claim strength, mate proofs, or th
 cargo test --workspace            # expect: 259 core, 26 + 4 CLI, 5 manifest tests, all passing
 ```
 
-## The script
+## Guided walkthrough
 
-1. **The question (30 s).** "On an infinite board a king can always run. I wanted a number for how boxed in a
-   king is, and then an honest way to find out whether that number helps a search pick better moves."
+1. **The question (30 s).** On an infinite board a king can always run. This lab defines a score for how boxed in a
+   king is, then tests with an honest benchmark whether that score helps a search pick better moves.
 
 2. **The idea on one position (60 s).**
 
@@ -24,7 +26,7 @@ cargo test --workspace            # expect: 259 core, 26 + 4 CLI, 5 manifest tes
    cargo run -q -p infinite-chess-cli -- analyze src/fixtures/example-containment.json
    ```
 
-   Read two candidates aloud. `close-north-gate` scores 37: "safe squares reduced by 6, king-reachable region
+   Inspect two candidates in the output. `close-north-gate` scores 37: "safe squares reduced by 6, king-reachable region
    reduced by 8". `quiet-away` scores -12: the region grows by 7. Every score comes with the reasons.
 
 3. **A proof object, not a number (45 s).**
@@ -50,7 +52,7 @@ cargo test --workspace            # expect: 259 core, 26 + 4 CLI, 5 manifest tes
    Topology recall@1: Available (0.373717948718) | rank correlation: Available (0.662900073705)
    ```
 
-   Say what each group is for:
+   What each group tests:
    - 5 confirmatory positions are the only ones that count towards the metrics.
    - 24 are the same positions shifted, mirrored or colour-swapped. They may not change the answer, so they
      catch a harness that depends on coordinates or colour.
@@ -83,7 +85,7 @@ cargo test --workspace            # expect: 259 core, 26 + 4 CLI, 5 manifest tes
 
    ![Inspector: bishop diagonal gate fixture](assets/inspector.png)
 
-## Questions you may get
+## Common questions
 
 - *Why freeze a test set with hashes?* Because the person tuning the evaluator is the same person who can edit
   the test set. A pinned corpus plus a byte-identical report means a changed number must show up as a failed test.
@@ -104,7 +106,7 @@ cargo test --workspace            # expect: 259 core, 26 + 4 CLI, 5 manifest tes
   HydroChess is planned and not started.
 - *How was it built?* Incrementally in bounded research slices, with independent read-only review of the frozen
   evaluation protocol.
-- *What next?* An external or solver-backed target set (the current one is small and written in the same
+- *What a future continuation would need (this lab is archived):* An external or solver-backed target set (the current one is small and written in the same
   repository), then counterexample-guided refinement of the symbolic move families.
 
 ## What was found on 15 November 2026 (honest history)

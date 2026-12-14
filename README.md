@@ -1,6 +1,6 @@
 # BoundaryChessEngine
 
-> **Research Case Study & Archival Notice:** This repository is an archived Rust research lab built to test whether king-escape topology improves move selection in Infinite Chess. Its primary teaching takeaway (walked through in [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md)) is measurement discipline: how to run a falsifiable evaluation protocol with SHA-256-frozen fixtures (`ICE-031C`), explicit `UNKNOWN` refusals instead of fabricated fallback scores, and independent certificate verifiers, then publish honestly when the data comes back inconclusive. The 294 passing tests verify the methodology, protocol freeze, and certificate checker; they do not establish heuristic superiority.
+> **Research Case Study & Archival Notice:** This repository is an archived Rust research lab built to test whether king-escape topology improves move selection in Infinite Chess. Its primary teaching takeaway (walked through in [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md)) is measurement discipline: how to run a falsifiable evaluation protocol with SHA-256-frozen fixtures (`ICE-031C`, a frozen benchmark snapshot ID), explicit `UNKNOWN` refusals instead of fabricated fallback scores, and independent certificate verifiers, then publish honestly when the data comes back inconclusive. The 294 passing tests verify the methodology, protocol freeze, and certificate checker; they do not establish heuristic superiority.
 
 Rust-first research engine for **Infinite Chess**, focused on artificial boundaries, king escape topology, containment scoring, static escape certificates, and reproducible finite-window evaluation.
 
@@ -32,7 +32,7 @@ cargo run -p infinite-chess-cli -- escape-cert src/fixtures/rook-sac-cage.json -
 # Run the SHA-256-pinned trusted-holdout evaluation protocol
 cargo run -p infinite-chess-cli -- trusted-holdout
 
-# Adjudicate all 30 benchmark fixtures and validate FiniteStandard perft parity
+# Adjudicate all 30 benchmark fixtures and validate FiniteStandard perft (legal-move node count test) parity
 cargo run -p infinite-chess-cli -- adjudicate --fixtures-dir src/fixtures --depth 2 --window 8 --move-cap 200
 cargo run -p infinite-chess-cli -- perft-suite --fixtures-dir src/fixtures/perft
 
@@ -68,7 +68,7 @@ flowchart LR
 
 | Path | Role |
 |---|---|
-| `crates/infinite-chess-core` | Sparse coordinate lattice, ICN codec, rays/attacks, king safety map, escape topology, static escape certificates + verifier, symbolic critical-event moves, antisymmetric negamax/quiescence/TT search, `FiniteStandard` legal moves & perft, feature/linear evaluator, and trusted-target holdout harness. |
+| `crates/infinite-chess-core` | Sparse coordinate lattice, Infinite Chess Notation (ICN) codec, rays/attacks, king safety map, escape topology, static escape certificates + verifier, symbolic critical-event moves, antisymmetric negamax/quiescence/transposition-table (TT) search, `FiniteStandard` legal moves & perft (legal-move node count test), feature/linear evaluator, and trusted-target holdout harness. |
 | `crates/infinite-chess-cli` | CLI for `analyze`, `escape-cert`, `adjudicate`, `benchmark`, `search`, `perft`, `perft-suite`, `match`/`ladder`/`sweep`, and `trusted-holdout`. |
 | `crates/infinite-chess-inspector` | `eframe`/`egui` desktop inspector displaying safe/unsafe squares, color-coded connected components, boundary leaks, attack rays, live weight sliders, and JSON trace export. |
 | `authority/` | Frozen ICE-031C holdout corpus (`31` cases), corpus pin, authority manifest, and byte-frozen `trusted-holdout` JSON report enforced by CI tests. |
@@ -82,7 +82,7 @@ flowchart LR
 - [Benchmark Design](docs/11-benchmark-design.md) & [Baseline Comparison](docs/12-baseline-comparison.md): fixture design and baseline comparators.
 - [Rust Engine Lab](docs/13-rust-engine-lab.md), [Visual Inspector](docs/14-visual-inspector.md), & [Trace Format](docs/15-trace-format.md): workspace and trace schema details.
 - [Legal Move Generation and Perft Validation](docs/25-legal-move-perft-validation.md): `FiniteStandard` completeness verification.
-- [Trusted Target Protocol (ICE-031B)](docs/27-ice031b-trusted-target-protocol.md) & [Authority Freeze (ICE-031C)](docs/28-ice031c-authority-freeze.md): protocol semantics, manifest hashes, and known corpus limits.
+- [Trusted Target Protocol (ICE-031B, benchmark protocol snapshot ID)](docs/27-ice031b-trusted-target-protocol.md) & [Authority Freeze (ICE-031C, frozen benchmark snapshot ID)](docs/28-ice031c-authority-freeze.md): protocol semantics, manifest hashes, and known corpus limits.
 - [HydroChess Prior-Art & Interface Notes](docs/21-hydrochess-prior-art-and-benchmark-plan.md): planned comparison notes (not executed).
 
 ## Status and limits
